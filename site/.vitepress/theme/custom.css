@@ -1,7 +1,7 @@
 /* Landing page two-column sections: code on one side, text on the other. */
 .vp-doc .split {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
   margin: 24px 0 8px;
@@ -21,11 +21,19 @@
   margin: 0;
 }
 
+.vp-doc .split .split-visual {
+  min-width: 0;
+}
+
 .vp-doc .split .split-text {
-  padding: 4px 0;
+  padding: 6px 2px;
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--vp-c-text-2);
+}
+
+.vp-doc .split .split-text p {
+  margin: 0 0 12px;
 }
 
 .vp-doc .split .split-text ul {
@@ -34,7 +42,11 @@
 }
 
 .vp-doc .split .split-text li {
-  margin: 8px 0;
+  margin: 10px 0;
+}
+
+.vp-doc .split .split-text strong {
+  color: var(--vp-c-text-1);
 }
 
 .vp-doc .split .split-text code {

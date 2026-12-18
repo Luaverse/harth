@@ -38,12 +38,29 @@ features:
 
 Capturas reais dos apps de exemplo do repositório:
 
+<div class="split">
+<div class="split-visual">
+
 <ShotGallery :items='[
   {"label": "counter", "src": "/screenshots/counter.png"},
   {"label": "filter-list", "src": "/screenshots/filter-list.png"},
   {"label": "tasks", "src": "/screenshots/tasks.png"},
   {"label": "snake", "src": "/screenshots/snake.png"}
 ]' />
+
+</div>
+<div class="split-text">
+
+- **counter** - o app mínimo: model, update e view.
+- **filter-list** - lista com filtro digitado, viewport e painel de detalhe.
+- **tasks** - um app completo: input de texto, confirmação, ajuda e persistência em arquivo.
+- **snake** - o jogo do tutorial: timers, colisão e game over.
+
+Cada um exporta o seu programa como spec, então os testes dirigem os apps
+pelo harness - é o que `tests/unit/examples_spec.lua` faz.
+
+</div>
+</div>
 
 ## Uma interface simples
 

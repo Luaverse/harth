@@ -38,12 +38,29 @@ features:
 
 Real captures of the repo's example apps (the apps' own strings are in Portuguese):
 
+<div class="split">
+<div class="split-visual">
+
 <ShotGallery :items='[
   {"label": "counter", "src": "/screenshots/counter.png"},
   {"label": "filter-list", "src": "/screenshots/filter-list.png"},
   {"label": "tasks", "src": "/screenshots/tasks.png"},
   {"label": "snake", "src": "/screenshots/snake.png"}
 ]' />
+
+</div>
+<div class="split-text">
+
+- **counter** - the minimal app: model, update and view.
+- **filter-list** - list with a typed filter, viewport and detail pane.
+- **tasks** - a complete app: text input, confirmation, help and file persistence.
+- **snake** - the tutorial game: timers, collision and game over.
+
+Each one exports its program as a spec, so tests can drive the apps
+through the harness - that is what `tests/unit/examples_spec.lua` does.
+
+</div>
+</div>
 
 ## A simple interface
 
