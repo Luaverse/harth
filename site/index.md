@@ -64,9 +64,20 @@ pelo harness - é o que `tests/unit/examples_spec.lua` faz.
 
 ## Uma interface simples
 
-Um contador numa caixa, centralizado, em ~20 linhas:
-
 <div class="split">
+<div class="split-text">
+
+**O que ele faz:** abre uma caixa com um contador - `+` e `-` mudam o número e `q` encerra.
+
+Por dentro:
+
+- `harth.program.new{...}` monta o loop e `:run()` liga o terminal: tela alternativa, modo raw e restauração garantida na saída (até em erro).
+- `init` devolve o model inicial, aqui `{ n = 0 }` - o model é só uma tabela sua.
+- `update` recebe cada mensagem (`{ type = "key", name = "+" }`, resize, timer...) e muta o model.
+- `view` monta o Buffer: `ui.text` cria as linhas, `ui.vjoin` empilha, `ui.box` põe borda e padding, e `ui.place` centraliza no tamanho do terminal.
+- `cmd.quit()` enfileira o encerramento; o loop para depois que essa mensagem passa pelo `update`.
+
+</div>
 <div class="split-code">
 
 ```lua
@@ -98,18 +109,7 @@ harth.program.new({
 ```
 
 </div>
-<div class="split-text">
-
-Um app harth é um loop com três funções: `init` cria o **model**, `update` reage a cada mensagem (tecla, resize, timer) e `view` desenha o model num **Buffer**.
-
-- `program.new` monta o loop e `:run()` dirige o terminal;
-- `ui.box` embrulha um Buffer com borda e padding; `ui.vjoin` empilha linhas; `ui.place` centraliza na tela;
-- `harth.cmd.quit()` encerra e o terminal é restaurado, mesmo em erro;
-- a tela só é reescrita no que mudou (diff de células).
-
 </div>
-</div>
-
 ## Comparação com outras libs de TUI em Lua
 
 <div class="lib-compare">
