@@ -154,7 +154,7 @@ harth.program.new({
 </table>
 </div>
 
-Baseado no que cada projeto publica hoje - correções são bem-vindas. O harth é POSIX primeiro (Windows está no roadmap).
+Baseado no que cada projeto publica hoje - correções são bem-vindas. O harth é POSIX (Windows está no roadmap).
 
 ## Licença
 
