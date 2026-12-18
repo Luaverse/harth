@@ -77,6 +77,18 @@ Por dentro:
 - `view` monta o Buffer: `ui.text` cria as linhas, `ui.vjoin` empilha, `ui.box` põe borda e padding, e `ui.place` centraliza no tamanho do terminal.
 - `cmd.quit()` enfileira o encerramento; o loop para depois que essa mensagem passa pelo `update`.
 
+**Anatomia de uma interface harth**
+
+- **Model** - o estado do app, uma tabela sua.
+- **Msg** - eventos: tecla, resize, timer ou mensagens suas.
+- **update(msg, model)** - a única função que muda o estado.
+- **view(model, size) → Buffer** - desenha o estado; `text`/`vjoin`/`box`/`place` compõem e `style` define cores.
+- **Driver** - lê e escreve no terminal; o loop (`program`) liga tudo.
+
+```
+teclado → driver → input → Msg → update → Model → view → Buffer → render (diff) → driver → terminal
+```
+
 </div>
 <div class="split-code">
 

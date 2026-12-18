@@ -77,6 +77,18 @@ Under the hood:
 - `view` builds the Buffer: `ui.text` makes lines, `ui.vjoin` stacks them, `ui.box` adds a border and padding, and `ui.place` centers it in the terminal size.
 - `cmd.quit()` queues the shutdown; the loop stops after that message goes through `update`.
 
+**Anatomy of a harth interface**
+
+- **Model** - the app state, your table.
+- **Msg** - events: key, resize, timer or your own messages.
+- **update(msg, model)** - the only function that changes the state.
+- **view(model, size) → Buffer** - draws the state; `text`/`vjoin`/`box`/`place` compose and `style` sets colors.
+- **Driver** - reads and writes the terminal; the loop (`program`) wires it all.
+
+```
+keyboard → driver → input → Msg → update → Model → view → Buffer → render (diff) → driver → terminal
+```
+
 </div>
 <div class="split-code">
 
