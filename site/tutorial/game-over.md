@@ -20,8 +20,9 @@ end
 ```
 
 Paredes: saiu do tabuleiro. Corpo: a nova cabeça coincide com um segmento.
-(O teste também acusa a colisão com o rabo que ia sair - deixamos assim de
-propósito; é um exercício interessante refinar.)
+A checagem também acusa o rabo que ia sair nesta mesma rodada - deixamos
+assim de propósito; refinar (pular o último segmento quando não comeu) é um
+exercício.
 
 ## A tela de game over
 
@@ -69,4 +70,28 @@ end
 
 E o tick ignora quando acabou: `if m.type == "tick" and not model.over then`.
 
-O jogo está completo: anda, come, cresce, morre e recomeça.
+Detalhe importante: `reset` **não** cria um timer novo. O `every` foi criado uma única vez no `init`; recriá-lo a cada reinício faria a cobra andar cada vez mais rápido.
+
+## O que você deve ver
+
+Depois de bater na parede:
+
+```
+ snake   score: 0
+╭──────────────────────────────────────────────╮
+│  ●                                          █│
+│                                              │
+│                                              │
+│             GAME OVER  score: 0              │
+│                                              │
+╰──────────────────────────────────────────────╯
+ ←↑↓→/hjkl mover · enter reiniciar · q sair
+```
+
+`enter` recomeça, `q` sai.
+
+## Exercícios
+
+- pule o rabo na checagem de colisão quando a cobra não comeu;
+- mostre recorde (guardado em arquivo - veja `examples/tasks.lua` para
+  persistência via comando).

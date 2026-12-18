@@ -2,7 +2,16 @@
 
 O parser de entrada transforma bytes em mensagens de tecla:
 `{type = "key", name = "j"}`, `name = "up"` para setas, `"enter"`, `"ctrl+c"`...
-`key.matches(m, "q")` compara.
+
+```lua
+harth.key.matches(m, "q")   -- compara
+harth.key.text(m)          -- texto imprimível ("a", " "), nil para setas
+```
+
+O parser é **incremental**: uma seta chega como três bytes (`\27[A`) que podem
+ser partidos entre duas leituras do terminal. Ele guarda o pedaço incompleto
+e só emite a tecla quando ela está completa - você não precisa lidar com
+isso.
 
 ## Mapeando teclas em direções
 
@@ -38,7 +47,20 @@ Duas regras:
 1. a direção pedida fica em `pending` e só vale no próximo tick - assim um
    tap rápido não faz a cobra se morder;
 2. não pode inverter 180°: a comparação é com a última direção pedida
-   (`pending`) ou com a atual (`dir`), nunca só com `dir`.
+   (`pending`) ou com a atual (`dir`), nunca só com `dir` - senão `↑` e `↓`
+   seguidos no mesmo tick passariam.
 
-`j`/`k`/`h`/`l` funcionam como as setas. A cobra ainda não se mexe - isso é
-o próximo capítulo.
+## O que você deve ver
+
+Nada muda na tela ainda - a cobra só vai andar no próximo capítulo. Mas o
+model já registra o pedido. No harness:
+
+```lua
+h:feed("j"); h:step()
+h.program.model.pending   -- { x = 0, y = 1 }
+```
+
+## Exercícios
+
+- ligue `w/a/s/d` também;
+- mostre a direção atual no cabeçalho (`dir.x, dir.y`).

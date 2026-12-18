@@ -15,8 +15,6 @@ Confira:
 lua -e 'print(require("harth") ~= nil)'
 ```
 
-(Rode dentro da raiz do repo se não instalou via luarocks.)
-
 ## O primeiro programa
 
 Crie `hello.lua`:
@@ -47,10 +45,33 @@ app.driver = harth.drivers.stty.new()
 harth.program.new(app):run()
 ```
 
-Rode com `lua hello.lua`: a tela fica com "hello, harth" centralizado, e
-`q` sai.
+Rode com `lua hello.lua` e saia com `q`.
 
-O que aconteceu: `harth.program.new(app)` monta o loop; `:run()` liga o
-terminal (tela alternativa, modo raw), chama `init`, desenha `view` e fica
-lendo o teclado até alguém pedir `cmd.quit()`. Ao sair, o terminal é
-restaurado.
+## O que você deve ver
+
+O terminal limpa, o texto aparece centralizado e, ao sair com `q`, a tela
+anterior volta:
+
+```
+                  hello, harth
+```
+
+## Por dentro
+
+`harth.program.new(app)` monta o loop; `:run()` faz, em ordem:
+
+1. entra na **tela alternativa** (o terminal guarda o que estava lá e o
+   restaura ao sair) e esconde o cursor;
+2. coloca o terminal em **modo raw** - as teclas chegam byte a byte, sem
+   esperar Enter e sem eco;
+3. chama `init` e fica rodando `update`/`view` até alguém pedir
+   `cmd.quit()`;
+4. restaura tudo - inclusive quando um erro acontece no meio.
+
+Por isso seu `update` recebe cada tecla como uma mensagem
+(`{type = "key", name = "q"}`) em vez de ler `io.stdin` na mão.
+
+## Exercícios
+
+- troque o texto e alinhe à direita (`"right"` em vez de `"center"`);
+- mostre um contador que sobe a cada tecla `+` (guarde em `model.n`).

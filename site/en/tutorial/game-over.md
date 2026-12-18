@@ -19,9 +19,10 @@ for _, s in ipairs(model.snake) do
 end
 ```
 
-Walls: left the board. Body: the new head coincides with a segment. (The
-check also flags the tail that was about to move away - we left it like
-that on purpose; refining it is a nice exercise.)
+Walls: left the board. Body: the new head coincides with a segment. The check
+also flags the tail that was about to move away on the same tick - we left it
+like that on purpose; refining it (skip the last segment when not eating) is
+an exercise.
 
 ## The game over screen
 
@@ -70,4 +71,29 @@ end
 And the tick ignores the game once it is over:
 `if m.type == "tick" and not model.over then`.
 
-The game is complete: it moves, eats, grows, dies and restarts.
+Important detail: `reset` does **not** create a new timer. The `every` was
+created once in `init`; recreating it on every restart would make the snake
+move faster and faster.
+
+## What you should see
+
+After hitting the wall:
+
+```
+ snake   score: 0
+╭──────────────────────────────────────────────╮
+│  ●                                          █│
+│                                              │
+│             GAME OVER  score: 0              │
+│                                              │
+╰──────────────────────────────────────────────╯
+ ←↑↓→/hjkl move · enter restart · q quit
+```
+
+`enter` restarts, `q` quits.
+
+## Exercises
+
+- skip the tail in the collision check when the snake did not eat;
+- show a high score (kept in a file - see `examples/tasks.lua` for
+  persistence through a command).

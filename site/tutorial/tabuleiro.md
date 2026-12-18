@@ -1,7 +1,7 @@
 # O tabuleiro
 
 Toda tela no harth é um **Buffer**: uma grade de células, cada uma com um
-caractere e um estilo.
+caractere e um estilo (id de cor/atributo).
 
 ```lua
 local board = buffer.new(model.gw, model.gh)
@@ -12,8 +12,9 @@ for i = #model.snake, 1, -1 do
 end
 ```
 
-Desenhamos do rabo para a cabeça: assim a cabeça fica por cima se algo se
-sobrepuser. `set` é 1-based e recorta nas bordas do buffer sem estourar.
+Por que desenhar do rabo para a cabeça? Porque `set` sobrescreve: desenhando
+na ordem inversa, a cabeça é a última a ser escrita e fica por cima se algo
+se sobrepuser.
 
 ## Compondo a tela
 
@@ -49,4 +50,38 @@ function app.view(model, size)
 end
 ```
 
-Rode e veja a cobra parada no tabuleiro - ainda sem anda.
+## O que você deve ver
+
+```
+ snake   score: 0
+╭──────────────────────────────────────────────╮
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+│       ▓▓█    ●                               │
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+╰──────────────────────────────────────────────╯
+```
+
+## Por dentro
+
+- `buffer.new(gw, gh)` cria uma grade de células vazias (espaço, estilo 0).
+- `set(x, y, texto, estilo)` é 1-based, avança pela **largura de exibição**
+  de cada caractere e recorta nas bordas - sem erro se você escrever fora.
+- Caracteres largos (CJK, emoji) ocupam duas células: `harth.width` decide a
+  largura e o buffer marca a segunda célula como continuação. Por isso
+  acento, japonês e emoji não desalinham o resto da grade.
+- O `resize` do capítulo anterior existe justamente para o tabuleiro caber
+  na tela: `gw = w - 2` (as bordas).
+
+## Exercícios
+
+- troque `▓` por `o` e veja a diferença de largura;
+- desenhe uma borda dupla no tabuleiro (`border = "normal"`);
+- pinte a comida de vermelho com `harth.style.define{ fg = "#f7768e" }`
+  (o capítulo da comida faz isso).

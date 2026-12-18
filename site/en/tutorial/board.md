@@ -1,7 +1,7 @@
 # The board
 
 Every harth screen is a **Buffer**: a grid of cells, each with a character
-and a style.
+and a style (a color/attribute id).
 
 ```lua
 local board = buffer.new(model.gw, model.gh)
@@ -12,8 +12,8 @@ for i = #model.snake, 1, -1 do
 end
 ```
 
-We draw from tail to head so the head ends up on top if anything overlaps.
-`set` is 1-based and clips at the buffer edges without erroring.
+Why draw tail to head? Because `set` overwrites: drawing in reverse order
+means the head is written last and stays on top if anything overlaps.
 
 ## Composing the screen
 
@@ -33,4 +33,38 @@ end
 - `layout.vjoin` stacks vertically;
 - `layout.place` positions the result within the screen size.
 
-Run it and see the snake sitting on the board - not moving yet.
+## What you should see
+
+```
+ snake   score: 0
+╭──────────────────────────────────────────────╮
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+│       ▓▓█    ●                               │
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+╰──────────────────────────────────────────────╯
+```
+
+## Under the hood
+
+- `buffer.new(gw, gh)` creates a grid of empty cells (space, style 0).
+- `set(x, y, text, style)` is 1-based, advances by each character's
+  **display width** and clips at the edges - no error if you write outside.
+- Wide characters (CJK, emoji) take two cells: `harth.width` decides the
+  width and the buffer marks the second cell as a continuation. That is why
+  accents, Japanese and emoji never misalign the rest of the grid.
+- The `resize` handling from the previous chapter exists so the board fits
+  the screen: `gw = w - 2` (the borders).
+
+## Exercises
+
+- swap `▓` for `o` and see the width difference;
+- draw a double border (`border = "normal"`);
+- color the food red with `harth.style.define{ fg = "#f7768e" }` (the food
+  chapter does it).

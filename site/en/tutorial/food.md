@@ -21,7 +21,10 @@ local function place_food(model)
 end
 ```
 
-The `y * stride + x` index is just a way to key a cell with a single number.
+Why not roll `x` and `y` directly? Because the food could land on the snake.
+By listing free cells, any roll lands somewhere valid. The `y * stride + x`
+index is just a way to key a cell with one number (`stride = gw + 2` avoids
+collisions between rows).
 
 ## Grow and score
 
@@ -52,19 +55,37 @@ local S = {
 }
 ```
 
-`style.define` returns an integer id; pass it to `buffer:set(x, y, ch, id)`
-or `layout.text(str, id)`. With the right colors the screen comes alive:
+`style.define` returns an integer id; pass it to `buffer:set(x, y, ch, id)` or
+`layout.text(str, id)`. Comparing ids is cheap (the renderer compares id by id
+to know what changed), and defining the same style twice returns the same id.
 
 ```lua
 board:set(model.food.x, model.food.y, "●", S.food)
--- ...
 board:set(s.x, s.y, i == 1 and "█" or "▓", i == 1 and S.head or S.body)
+local header = layout.text((" snake   score: %d"):format(model.score), S.hud)
 ```
 
-And a help footer:
+The color profile comes from the terminal (truecolor when supported, else
+256/16).
 
-```lua
-local help = layout.text(" ←↑↓→/hjkl move · q quit", S.help)
+## What you should see
+
+The score going up and the snake longer after eating:
+
+```
+ snake   score: 1
+╭──────────────────────────────────────────────╮
+│                                              │
+│                                              │
+│       ▓▓▓█                                   │
+│                                              │
+│●                                             │
+╰──────────────────────────────────────────────╯
+ ←↑↓→/hjkl move · q quit
 ```
 
-Run it: the snake now grows and the score goes up when you eat.
+## Exercises
+
+- paint the background of the selected row (there is no selection yet - a
+  good excuse);
+- make the food blink by alternating two styles on each tick.

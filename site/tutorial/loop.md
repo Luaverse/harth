@@ -8,7 +8,13 @@ Um app harth é um trio de funções:
   talvez um comando);
 - `view(model, size)` devolve um **Buffer** - a tela.
 
-Mensagens são tabelas. As do harth têm `type`:
+O harth não impõe um formato de model: é a sua tabela. O que ele impõe é o
+fluxo: **toda mudança de estado passa pelo update**, e todo efeito colateral
+entra como **comando**.
+
+## Mensagens e comandos
+
+Mensagens são tabelas. As do núcleo têm `type`:
 
 ```lua
 { type = "key", name = "j" }   -- tecla
@@ -16,15 +22,17 @@ Mensagens são tabelas. As do harth têm `type`:
 { type = "quit" }
 ```
 
-Comandos são efeitos: `harth.cmd.quit()` encerra o programa,
-`harth.cmd.every(ms, fn)` agenda mensagens periódicas, e por aí vai.
+Comandos são efeitos que o loop executa: `harth.cmd.quit()` encerra,
+`harth.cmd.every(ms, fn)` agenda mensagens periódicas, `harth.cmd.run(fn)`
+roda uma função e entrega o retorno como mensagem. Você vai usar `every` no
+capítulo do tempo.
 
 ## O modelo do Snake
 
 ```lua
 function app.init()
   return {
-    gw = 20, gh = 10,          -- tamanho do tabuleiro
+    gw = 20, gh = 10,          -- tamanho do tabuleiro (células)
     dir = { x = 1, y = 0 },    -- direção atual
     pending = nil,            -- direção pedida pelo jogador
     snake = { { x = 10, y = 5 }, { x = 9, y = 5 }, { x = 8, y = 5 } },
@@ -35,6 +43,14 @@ end
 ```
 
 A cabeça é o primeiro elemento da lista; cada segmento é `{x, y}`.
+
+Dois campos merecem atenção:
+
+- `dir` é o que a cobra **está** fazendo; `pending` é o que o jogador
+  **pediu**. Separar os dois evita que dois taps rápidos entre um tick e
+  outro façam a cobra se morder.
+- `gw`/`gh` ficam no model (e não só na view) porque o update precisa deles
+  para detectar parede.
 
 ## Redimensionamento
 
@@ -54,6 +70,15 @@ function app.update(m, model)
 end
 ```
 
-`update` muta o model e o devolve - o harth não exige imutabilidade, mas
-nunca reaproveite o mesmo Buffer na `view` (o programa guarda o último frame
-para diffar; um buffer reciclado congela a tela).
+`math.max(1, ...)` protege contra terminais minúsculos - largura negativa
+quebraria o `buffer.new`.
+
+`update` muta o model e o devolve - o harth não exige imutabilidade. Mas
+nunca reaproveite o mesmo Buffer na `view`: o programa guarda o último frame
+para diffar e um buffer reciclado congela a tela.
+
+## Exercícios
+
+- adicione `speed` ao model e use no timer mais tarde;
+- faça `r` resetar o model pro estado inicial (dica: extraia uma função
+  `new_model()` usada no `init` e no reset).

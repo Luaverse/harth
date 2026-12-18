@@ -21,8 +21,10 @@ local function place_food(model)
 end
 ```
 
-O índice `y * stride + x` é só uma forma de guardar a chave de uma célula num
-único número.
+Por que não sortear `x` e `y` direto? Porque a comida poderia cair em cima da
+cobra. Listando as células livres, qualquer sorteio cai num lugar válido.
+O índice `y * stride + x` é só uma forma de guardar uma célula como um número
+único (`stride = gw + 2` evita colisão entre linhas).
 
 ## Crescer e pontuar
 
@@ -49,25 +51,43 @@ local S = {
   head = harth.style.define{ fg = "#9ece6a", bold = true },
   body = harth.style.define{ fg = "#73daca" },
   food = harth.style.define{ fg = "#f7768e", bold = true },
-  border = harth.style.define{ fg = "#565f89" },
   hud = harth.style.define{ bold = true },
-  help = harth.style.define{ dim = true },
 }
 ```
 
-`style.define` devolve um id inteiro; passe para `buffer:set(x, y, ch, id)`
-ou `layout.text(str, id)`. Com a cor certa, a tela ganha vida:
+`style.define` devolve um id inteiro; passe para `buffer:set(x, y, ch, id)` ou
+`layout.text(str, id)`. Comparar ids é barato (o renderer compara id por id
+para saber o que mudou), e o mesmo estilo definido duas vezes devolve o mesmo
+id.
 
 ```lua
 board:set(model.food.x, model.food.y, "●", S.food)
--- ...
 board:set(s.x, s.y, i == 1 and "█" or "▓", i == 1 and S.head or S.body)
+local header = layout.text((" snake   score: %d"):format(model.score), S.hud)
 ```
 
-E um rodapé de ajuda:
+O perfil de cor vem do terminal (truecolor se ele suporta, senão 256/16).
 
-```lua
-local help = layout.text(" ←↑↓→/hjkl mover · q sair", S.help)
+## O que você deve ver
+
+O score subindo e a cobra maior depois de comer:
+
+```
+ snake   score: 1
+╭──────────────────────────────────────────────╮
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+│       ▓▓▓█                                   │
+│                                              │
+│                                              │
+│●                                             │
+╰──────────────────────────────────────────────╯
+ ←↑↓→/hjkl mover · q sair
 ```
 
-Rode: agora a cobra cresce e o score sobe quando você come.
+## Exercícios
+
+- pinte o fundo da linha selecionada (não há seleção ainda - bom pretexto);
+- faça a comida piscar alternando dois estilos a cada tick.

@@ -15,8 +15,6 @@ Check it:
 lua -e 'print(require("harth") ~= nil)'
 ```
 
-(Run from the repo root if you did not install it with luarocks.)
-
 ## The first program
 
 Create `hello.lua`:
@@ -47,10 +45,33 @@ app.driver = harth.drivers.stty.new()
 harth.program.new(app):run()
 ```
 
-Run it with `lua hello.lua`: "hello, harth" is centered on screen, and `q`
-quits.
+Run it with `lua hello.lua` and quit with `q`.
 
-What happened: `harth.program.new(app)` builds the loop; `:run()` sets the
-terminal up (alternate screen, raw mode), calls `init`, draws `view` and
-keeps reading the keyboard until someone asks for `cmd.quit()`. On exit the
-terminal is restored.
+## What you should see
+
+The terminal clears, the text appears centered, and leaving with `q` brings
+the previous screen back:
+
+```
+                  hello, harth
+```
+
+## Under the hood
+
+`harth.program.new(app)` builds the loop; `:run()` does, in order:
+
+1. enters the **alternate screen** (the terminal keeps what was there and
+   restores it on exit) and hides the cursor;
+2. puts the terminal in **raw mode** - keys arrive byte by byte, with no
+   waiting for Enter and no echo;
+3. calls `init` and keeps running `update`/`view` until someone asks for
+   `cmd.quit()`;
+4. restores everything - including when an error happens midway.
+
+That is why your `update` receives each key as a message
+(`{type = "key", name = "q"}`) instead of reading `io.stdin` by hand.
+
+## Exercises
+
+- change the text and align it right (`"right"` instead of `"center"`);
+- show a counter that goes up on every `+` key (store it in `model.n`).

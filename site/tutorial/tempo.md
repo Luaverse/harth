@@ -18,6 +18,10 @@ end
 
 O comando é executado pelo loop; a cada 120 ms chega um `tick` no `update`.
 
+Repare que `init` devolve **dois** valores: o model e o comando. O loop guarda
+os timers e os reentrega mesmo que o `update` troque o model inteiro - eles
+vivem no programa, não no model.
+
 ## Movendo
 
 ```lua
@@ -32,8 +36,41 @@ elseif m.type == "tick" then
 end
 ```
 
-A cada tick: aplica a direção pendente, insere a nova cabeça no começo e
-remove o rabo. A cobra mantém o tamanho.
+Ordem importa: aplica a direção **pendente** primeiro, calcula a nova cabeça
+a partir da cabeça atual, insere na frente e remove o rabo. A cobra mantém o
+tamanho.
 
-Rode: ela anda sozinha na direção atual. Ainda atravessa as paredes e não
-cresce - os próximos capítulos cuidam disso.
+## O que você deve ver
+
+A cobra andando sozinha para a direita, um caractere por tick:
+
+```
+ snake   score: 0
+╭──────────────────────────────────────────────╮
+│                                              │
+│                                              │
+│                                              │
+│                                              │
+│        ▓▓█   ●                               │
+│                                              │
+│                                              │
+╰──────────────────────────────────────────────╯
+```
+
+## Por dentro
+
+- O driver de leitura espera no máximo 100 ms por bytes; quando o read dá
+  timeout, o loop aproveita para checar timers e resize. É por isso que a
+  animação funciona mesmo sem você digitar nada.
+- Se o terminal ficar travado (ex.: um comando demorado no `update`), o
+  timer não dispara em rajada: o `every` reagenda a partir do horário devido
+  e pula ticks atrasados.
+- A cobra ainda atravessa as paredes: o buffer recorta a escrita fora da
+  grade, mas o model continua andando. O capítulo do game over resolve isso.
+
+## Exercícios
+
+- mude `TICK_MS` para 300 e depois 50;
+- desenhe a cobra de trás pra frente no tick também (dica: já está);
+- adicione uma pausa com a tecla `p` (um `if model.paused then return end` no
+  tick).
