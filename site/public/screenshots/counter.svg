@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="327" height="190" viewBox="0 0 327 190" role="img" aria-label="counter terminal screenshot">
+  <rect x="0.5" y="0.5" width="326" height="189" rx="10" fill="#1a1b26" stroke="#3b4261"/>
+  <path d="M0.5 10.5 A10 10 0 0 1 10.5 0.5 H316.5 A10 10 0 0 1 326.5 10.5 V36 H0.5 Z" fill="#16161e"/>
+  <line x1="0.5" y1="36" x2="326.5" y2="36" stroke="#3b4261"/>
+  <circle cx="22" cy="18.0" r="5" fill="#f7768e"/>
+  <circle cx="40" cy="18.0" r="5" fill="#e0af68"/>
+  <circle cx="58" cy="18.0" r="5" fill="#9ece6a"/>
+  <text x="76" y="22.5" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" fill="#565f89">counter</text>
+  <text x="20" y="66" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#c0caf5" xml:space="preserve">count: 2</text>
+  <text x="20" y="166" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="14" fill="#c0caf5" xml:space="preserve">+ increment • - decrement • q quit</text>
+</svg>

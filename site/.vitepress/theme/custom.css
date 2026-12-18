@@ -1,0 +1,40 @@
+/* Screenshot grid on the landing pages. */
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin: 28px 0;
+}
+
+.shot-grid figure {
+  margin: 0;
+}
+
+.shot-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.shot-grid figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+/* Tighter, quieter comparison tables in the docs. */
+.vp-doc table {
+  font-size: 14px;
+}
+
+.vp-doc td,
+.vp-doc th {
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.vp-doc tr:first-child td {
+  font-weight: 600;
+}

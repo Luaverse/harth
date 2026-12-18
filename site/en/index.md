@@ -29,79 +29,14 @@ features:
 
 ## In use
 
-Real captures from the repo examples (harness output, not mockups):
+Real captures of the repo's example apps (the apps' own strings are in Portuguese):
 
-::: code-group
-
-```txt [counter]
-count: 2
-
-
-
-
-+ increment • - decrement • q quit
-```
-
-```txt [filter-list]
-ha
-harth                       harth is a Lua-native TUI fr
-harth-native
-harth-docs                  Every widget speaks the same
-harth-examples              language: a Buffer of cells.
-
-                            Type to filter the project l
-                            Up/down move the selection.
-                            PgUp/PgDn scroll this pane.
-
-                            Press q to quit.
-
-
-up/down select • pgup/pgdn scroll notes • q quit
-```
-
-```txt [tasks]
- harth tasks   1/3 feitas
-╭────────────────────────────────────────────────────────────────────╮
-│[x] comprar cafe                                                    │
-│[ ] escrever docs do harth                                          │
-│[ ] publicar v0.1                                                   │
-│                                                                    │
-│                                                                    │
-│                                                                    │
-│                                                                    │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-╭────────────────────────────────────────────────────────────────────╮
-│Titulo: publicar v0.1                                               │
-│Status: pendente                                                    │
-│Posicao: 3 de 3                                                     │
-│Total: 3 tarefa(s)                                                  │
-╰────────────────────────────────────────────────────────────────────╯
-
-a add • space/enter toggle • d delete • tab detail • ? help • q quit
- feita: comprar cafe
-```
-
-```txt [snake]
- snake   score: 0
-╭──────────────────────────────────────────────────────╮
-│●                                                     │
-│                                                      │
-│                                                      │
-│                                                      │
-│           ▓▓█                                        │
-│                                                      │
-│                                                      │
-│                                                      │
-│                                                      │
-│                                                      │
-│                                                      │
-│                                                      │
-╰──────────────────────────────────────────────────────╯
- ←↑↓→/hjkl mover · enter reiniciar · q sair
-```
-
-:::
+<div class="shot-grid">
+  <figure><img src="/screenshots/counter.svg" alt="counter"><figcaption>counter - the minimal app</figcaption></figure>
+  <figure><img src="/screenshots/filter-list.svg" alt="filter-list"><figcaption>filter-list - list, filter and viewport</figcaption></figure>
+  <figure><img src="/screenshots/tasks.svg" alt="tasks"><figcaption>tasks - a complete app with persistence</figcaption></figure>
+  <figure><img src="/screenshots/snake.svg" alt="snake"><figcaption>snake - the tutorial game</figcaption></figure>
+</div>
 
 ## A simple interface
 
@@ -140,15 +75,15 @@ What each piece does:
 
 ## Comparison with other Lua TUI libs
 
-| Lib | Dependency | Model | Highlights | Headless testing |
+| Lib | Base | Model | Diff | Testing |
 |---|---|---|---|---|
-| **harth** | none | Elm loop (model/update/view) | cell diff renderer, components (list, viewport, textinput, help), optional native C driver | built-in harness |
-| LTUI | ncurses (lua-curses) | widget/menu tree | rich widgets (menus, dialogs), used by xmake | not documented |
-| lua-curses | ncurses | you draw with curses | full control, low level | not documented |
-| terminal.lua | pure Lua | minimalist UI | no dependencies | not documented |
-| lua-tui | pure Lua | prompt helpers | headers, prompts, progress bars | not documented |
+| **harth** | pure Lua 5.4 | Elm loop + components | ✅ cells | ✅ harness |
+| LTUI | ncurses | widgets/menus | via ncurses | – |
+| lua-curses | ncurses | low level | via ncurses | – |
+| terminal.lua | pure Lua | minimalist | – | – |
+| lua-tui | pure Lua | prompt helpers | – | – |
 
-Based on what each project publishes today - corrections are welcome. harth is POSIX-first (Windows is on the roadmap).
+Legend: ✅ built in · via ncurses = the backend handles it · – not documented. Based on what each project publishes today - corrections welcome. harth is POSIX-first (Windows is on the roadmap).
 
 ## License
 
