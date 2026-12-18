@@ -5,6 +5,9 @@ hero:
   name: harth
   text: TUI nativa em Lua
   tagline: Um framework de terminal em Lua 5.4 puro, sem dependências, feito para ser lido e hackeado.
+  image:
+    src: /logo.svg
+    alt: harth
   actions:
     - theme: brand
       text: Começar
