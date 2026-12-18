@@ -67,4 +67,30 @@ return function(t)
   t.eq(sizes, 1, "one stty size for ten calls")
   sized:size()
   t.eq(sizes, 2, "refresh after ten calls")
+
+  -- regression (real terminal): io.stdin:read returns nil both on the 100ms
+  -- timeout and on EOF. On a tty, nil must be a timeout ("") or the program
+  -- quits on its first idle read; off a tty it stays EOF (nil).
+  local tty = stty.new{
+    exec = function(cmd)
+      if cmd == "stty -g" then return "saved:settings" end
+      return ""
+    end,
+    stdin = { read = function() return nil end },
+  }
+  tty:rawmode(true)
+  t.eq(tty:read(100), "", "nil on a tty is a timeout, not EOF")
+
+  local pipe = stty.new{ exec = function() return "" end, stdin = { read = function() return nil end } }
+  pipe:rawmode(true)
+  t.eq(pipe:read(100), nil, "nil without a tty is EOF")
+
+  -- regression: a zero-sized terminal falls back like the native driver
+  local zero = stty.new{ exec = function(cmd)
+    if cmd == "stty size" then return "0 0" end
+    return ""
+  end }
+  local zw, zh = zero:size()
+  t.eq(zw, 80, "zero cols fall back to 80")
+  t.eq(zh, 24, "zero rows fall back to 24")
 end
