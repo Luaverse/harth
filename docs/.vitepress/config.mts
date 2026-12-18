@@ -125,6 +125,8 @@ const enSidebar = {
 }
 
 export default defineConfig({
+  // GitHub Pages project site: https://luaverse.github.io/harth/
+  base: "/harth/",
   title: "harth",
   description: "A zero-dependency terminal UI framework in Lua",
   head: [["meta", { name: "theme-color", content: "#2e7d32" }]],

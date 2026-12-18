@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue"
+import { withBase } from "vitepress"
 
 const props = defineProps<{
   items: { label: string; src: string; alt?: string }[]
@@ -25,7 +26,7 @@ const active = ref(0)
       </button>
     </div>
     <div class="shot-panel" role="tabpanel">
-      <img :src="items[active].src" :alt="items[active].alt || items[active].label" />
+      <img :src="withBase(items[active].src)" :alt="items[active].alt || items[active].label" />
     </div>
   </div>
 </template>
