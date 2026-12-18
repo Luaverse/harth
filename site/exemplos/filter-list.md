@@ -1,6 +1,6 @@
 # filter-list
 
-![filter-list](/screenshots/filter-list.svg)
+![filter-list](/screenshots/filter-list.png)
 
 Lista de projetos com filtro digitado, notas num viewport e painel de detalhe.
 

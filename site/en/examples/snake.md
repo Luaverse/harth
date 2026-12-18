@@ -1,6 +1,6 @@
 # snake
 
-![snake](/screenshots/snake.svg)
+![snake](/screenshots/snake.png)
 
 The [tutorial](/en/tutorial/) game: arrows or `hjkl` to steer, `enter`
 restarts, `q` quits. Food, growth, wall/body collision and game over.

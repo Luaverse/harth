@@ -1,6 +1,6 @@
 # counter
 
-![counter](/screenshots/counter.svg)
+![counter](/screenshots/counter.png)
 
 O menor app harth: um número que muda com `+`/`-`, `q` sai.
 

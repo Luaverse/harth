@@ -10,32 +10,39 @@ hero:
     alt: harth
   actions:
     - theme: brand
-      text: Começar
+      text: Guia
       link: /guia/
     - theme: alt
-      text: "Tutorial: um mini jogo"
+      text: Tutorial
       link: /tutorial/
+    - theme: alt
+      text: Exemplos
+      link: /exemplos/
 
 features:
-  - title: Lua puro, zero dependências
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 9l3 3-3 3"/><path d="M13 15h5"/></svg>'
+    title: Lua puro, zero dependências
     details: Loop Elm, buffer de células, layout e componentes - tudo em Lua 5.4 que se lê.
-  - title: Renderer com diff
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="13" height="13" rx="2"/><path d="M4 8v11a2 2 0 0 0 2 2h11"/></svg>'
+    title: Renderer com diff
     details: Só os bytes que mudaram vão para o terminal. Sem flicker, sem redesenho desnecessário.
-  - title: Testável de verdade
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>'
+    title: Testável de verdade
     details: O harth inclui um harness - um driver falso que deixa você mandar teclas, controlar o relógio e ler a tela como texto, sem terminal.
-  - title: Driver plugável
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5"/><path d="M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg>'
+    title: Driver plugável
     details: stty puro em Lua por padrão; um driver POSIX nativo em C é opcional (harth-native).
 ---
 
 ## Em uso
 
-Capturas reais dos apps de exemplo do repo:
+Capturas reais dos apps de exemplo do repositório:
 
 <div class="shot-grid">
-  <figure><img src="/screenshots/counter.svg" alt="counter"><figcaption>counter - o app mínimo</figcaption></figure>
-  <figure><img src="/screenshots/filter-list.svg" alt="filter-list"><figcaption>filter-list - lista, filtro e viewport</figcaption></figure>
-  <figure><img src="/screenshots/tasks.svg" alt="tasks"><figcaption>tasks - app completo com persistência</figcaption></figure>
-  <figure><img src="/screenshots/snake.svg" alt="snake"><figcaption>snake - o jogo do tutorial</figcaption></figure>
+  <img src="/screenshots/counter.png" alt="counter">
+  <img src="/screenshots/filter-list.png" alt="filter-list">
+  <img src="/screenshots/tasks.png" alt="tasks">
+  <img src="/screenshots/snake.png" alt="snake">
 </div>
 
 ## Uma interface simples
@@ -67,23 +74,58 @@ harth.program.new({
 }):run()
 ```
 
-O que cada peça faz:
-
 - `program.new` monta o loop: `init` cria o model, `update` reage às teclas, `view` desenha;
 - `ui.box` embrulha um Buffer com borda e padding; `ui.vjoin` empilha as linhas; `ui.place` centraliza na tela;
 - `cmd.quit()` encerra e o terminal é restaurado.
 
 ## Comparação com outras libs de TUI em Lua
 
-| Lib | Base | Modelo | Diff | Testes |
-|---|---|---|---|---|
-| **harth** | Lua 5.4 puro | loop Elm + componentes | ✅ células | ✅ harness |
-| LTUI | ncurses | widgets/menus | via ncurses | – |
-| lua-curses | ncurses | baixo nível | via ncurses | – |
-| terminal.lua | Lua puro | minimalista | – | – |
-| lua-tui | Lua puro | helpers de prompt | – | – |
+<div class="lib-compare">
+<table>
+  <thead>
+    <tr><th>Lib</th><th>Base</th><th>Modelo</th><th>Diferenciais</th><th>Teste headless</th></tr>
+  </thead>
+  <tbody>
+    <tr class="own">
+      <td><strong>harth</strong></td>
+      <td>Lua 5.4 puro</td>
+      <td>loop Elm (model / update / view)</td>
+      <td>diff de células, componentes (list, viewport, textinput, help), driver nativo em C opcional, Teal</td>
+      <td><span class="badge yes">✓ harness</span></td>
+    </tr>
+    <tr>
+      <td><strong>LTUI</strong></td>
+      <td>ncurses</td>
+      <td>árvore de widgets e menus</td>
+      <td>widgets ricos (menus, diálogos), usado pelo xmake</td>
+      <td><span class="badge muted">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>lua-curses</strong></td>
+      <td>ncurses</td>
+      <td>baixo nível</td>
+      <td>controle total, você desenha com curses</td>
+      <td><span class="badge muted">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>terminal.lua</strong></td>
+      <td>Lua puro</td>
+      <td>minimalista</td>
+      <td>sem dependências, primitivas de terminal</td>
+      <td><span class="badge muted">—</span></td>
+    </tr>
+    <tr>
+      <td><strong>lua-tui</strong></td>
+      <td>Lua puro</td>
+      <td>helpers de prompt</td>
+      <td>headers, prompts, progress bars</td>
+      <td><span class="badge muted">—</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-Legenda: ✅ embutido · via ncurses = o backend cuida · – não documentado. Baseado no que cada projeto publica hoje - correções bem-vindas. O harth é POSIX primeiro (Windows está no roadmap).
+Baseado no que cada projeto publica hoje - correções são bem-vindas. O harth é POSIX primeiro (Windows está no roadmap).
 
 ## Licença
 
