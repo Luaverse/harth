@@ -38,16 +38,19 @@ features:
 
 Real captures of the repo's example apps (the apps' own strings are in Portuguese):
 
-<div class="shot-grid">
-  <img src="/screenshots/counter.png" alt="counter">
-  <img src="/screenshots/filter-list.png" alt="filter-list">
-  <img src="/screenshots/tasks.png" alt="tasks">
-  <img src="/screenshots/snake.png" alt="snake">
-</div>
+<ShotGallery :items='[
+  {"label": "counter", "src": "/screenshots/counter.png"},
+  {"label": "filter-list", "src": "/screenshots/filter-list.png"},
+  {"label": "tasks", "src": "/screenshots/tasks.png"},
+  {"label": "snake", "src": "/screenshots/snake.png"}
+]' />
 
 ## A simple interface
 
 A counter in a box, centered, in ~20 lines:
+
+<div class="split">
+<div class="split-code">
 
 ```lua
 local harth = require("harth")
@@ -74,9 +77,18 @@ harth.program.new({
 }):run()
 ```
 
-- `program.new` builds the loop: `init` creates the model, `update` reacts to keys, `view` draws;
+</div>
+<div class="split-text">
+
+A harth app is a loop with three functions: `init` creates the **model**, `update` reacts to each message (key, resize, timer) and `view` draws the model into a **Buffer**.
+
+- `program.new` builds the loop and `:run()` drives the terminal;
 - `ui.box` wraps a Buffer with a border and padding; `ui.vjoin` stacks lines; `ui.place` centers it on screen;
-- `cmd.quit()` stops the program and the terminal is restored.
+- `harth.cmd.quit()` quits and the terminal is restored, even on error;
+- the screen only rewrites what changed (cell diff).
+
+</div>
+</div>
 
 ## Comparison with other Lua TUI libs
 

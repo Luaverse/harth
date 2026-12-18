@@ -38,16 +38,19 @@ features:
 
 Capturas reais dos apps de exemplo do repositório:
 
-<div class="shot-grid">
-  <img src="/screenshots/counter.png" alt="counter">
-  <img src="/screenshots/filter-list.png" alt="filter-list">
-  <img src="/screenshots/tasks.png" alt="tasks">
-  <img src="/screenshots/snake.png" alt="snake">
-</div>
+<ShotGallery :items='[
+  {"label": "counter", "src": "/screenshots/counter.png"},
+  {"label": "filter-list", "src": "/screenshots/filter-list.png"},
+  {"label": "tasks", "src": "/screenshots/tasks.png"},
+  {"label": "snake", "src": "/screenshots/snake.png"}
+]' />
 
 ## Uma interface simples
 
 Um contador numa caixa, centralizado, em ~20 linhas:
+
+<div class="split">
+<div class="split-code">
 
 ```lua
 local harth = require("harth")
@@ -74,9 +77,18 @@ harth.program.new({
 }):run()
 ```
 
-- `program.new` monta o loop: `init` cria o model, `update` reage às teclas, `view` desenha;
-- `ui.box` embrulha um Buffer com borda e padding; `ui.vjoin` empilha as linhas; `ui.place` centraliza na tela;
-- `cmd.quit()` encerra e o terminal é restaurado.
+</div>
+<div class="split-text">
+
+Um app harth é um loop com três funções: `init` cria o **model**, `update` reage a cada mensagem (tecla, resize, timer) e `view` desenha o model num **Buffer**.
+
+- `program.new` monta o loop e `:run()` dirige o terminal;
+- `ui.box` embrulha um Buffer com borda e padding; `ui.vjoin` empilha linhas; `ui.place` centraliza na tela;
+- `harth.cmd.quit()` encerra e o terminal é restaurado, mesmo em erro;
+- a tela só é reescrita no que mudou (diff de células).
+
+</div>
+</div>
 
 ## Comparação com outras libs de TUI em Lua
 

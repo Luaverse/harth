@@ -1,119 +1,66 @@
-/* Landing page screenshot gallery: no captions, clean cards. */
-.vp-doc .shot-grid {
+/* Landing page two-column sections: code on one side, text on the other. */
+.vp-doc .split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
   margin: 24px 0 8px;
 }
 
-@media (max-width: 640px) {
-  .vp-doc .shot-grid {
+@media (max-width: 860px) {
+  .vp-doc .split {
     grid-template-columns: 1fr;
   }
 }
 
-.vp-doc .shot-grid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s;
-}
-
-.vp-doc .shot-grid img:hover {
-  transform: translateY(-2px);
-  border-color: var(--vp-c-brand-1);
-}
-
-/* Comparison table styled as a product matrix. */
-.vp-doc .lib-compare {
-  margin: 24px 0 10px;
-  overflow-x: auto;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-}
-
-.vp-doc .lib-compare table {
-  width: 100%;
-  min-width: 760px;
+.vp-doc .split .split-code > div {
   margin: 0;
-  border-collapse: collapse;
-  display: table;
 }
 
-.vp-doc .lib-compare th {
-  padding: 10px 14px;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-3);
-  background: var(--vp-c-bg-soft);
-  border-bottom: 1px solid var(--vp-c-divider);
-  white-space: nowrap;
+.vp-doc .split .split-code div[class*="language-"] {
+  margin: 0;
 }
 
-.vp-doc .lib-compare td {
-  padding: 12px 14px;
-  vertical-align: top;
-  font-size: 14px;
-  line-height: 1.5;
+.vp-doc .split .split-text {
+  padding: 4px 0;
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--vp-c-text-2);
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.vp-doc .lib-compare td:first-child {
-  color: var(--vp-c-text-1);
-  white-space: nowrap;
+.vp-doc .split .split-text ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
 }
 
-.vp-doc .lib-compare tbody tr:last-child td {
-  border-bottom: 0;
+.vp-doc .split .split-text li {
+  margin: 8px 0;
 }
 
-.vp-doc .lib-compare tr.own td {
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-text-1);
+.vp-doc .split .split-text code {
+  font-size: 0.9em;
 }
 
-.vp-doc .lib-compare tr.own td:first-child {
-  box-shadow: inset 3px 0 0 var(--vp-c-brand-1);
+/* Make the landing hero name pop like vitepress.dev. */
+:root {
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #3451b2 20%, #0d9488);
 }
 
-.vp-doc .lib-compare .badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-  line-height: 1.6;
-  white-space: nowrap;
+.dark {
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #4ade80 20%, #22d3ee);
 }
 
-.vp-doc .lib-compare .badge.yes {
-  color: var(--vp-c-green-1);
-  background: var(--vp-c-green-soft);
-  font-weight: 600;
-}
-
-.vp-doc .lib-compare .badge.muted {
-  color: var(--vp-c-text-3);
-  background: var(--vp-c-bg-soft);
-}
-
-/* Make the feature cards on the home page a bit more alive. */
-.VPFeature .icon {
-  width: 40px;
-  height: 40px;
-  color: var(--vp-c-brand-1);
-}
-
+/* Feature cards: keep the theme's icon box, just gentle motion. */
 .VPFeature .box {
-  transition: border-color 0.25s, transform 0.25s;
+  transition: transform 0.25s;
 }
 
 .VPFeature .box:hover {
   transform: translateY(-2px);
+}
+
+.vp-doc #em-uso + p + div,
+.vp-doc #in-use + p + div {
+  margin-top: 18px;
 }
