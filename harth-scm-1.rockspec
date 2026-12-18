@@ -24,6 +24,7 @@ build = {
     ["harth.components.list"] = "harth/components/list.lua",
     ["harth.components.textinput"] = "harth/components/textinput.lua",
     ["harth.components.viewport"] = "harth/components/viewport.lua",
+    ["harth.drivers.native"] = "harth/drivers/native.lua",
     ["harth.drivers.stty"] = "harth/drivers/stty.lua",
     ["harth.input"] = "harth/input.lua",
     ["harth.key"] = "harth/key.lua",
