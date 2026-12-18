@@ -110,6 +110,7 @@ harth.program.new({
 
 </div>
 </div>
+
 ## Comparison with other Lua TUI libs
 
 <div class="lib-compare">
