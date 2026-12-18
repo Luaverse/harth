@@ -83,4 +83,60 @@ return function(t)
   fh:feed("q")
   fh:step()
   t.eq(fh.program.running, false, "filter-list quits on q")
+
+  -- tasks: a complete app - add, toggle, filter, delete with confirmation,
+  -- persistence and quit
+  local tasks = require("examples.tasks")
+  t.eq(type(tasks), "table", "tasks example is a program spec")
+
+  local storage = os.tmpname() .. "-tasks.tsv"
+  tasks.storage = storage
+
+  local th = harness.new(sized(tasks, 60, 24))
+  th:step()
+  t.eq(th:screen():find("harth tasks", 1, true) ~= nil, true, "tasks header shows")
+  t.eq(th:screen():find("0/0", 1, true) ~= nil, true, "tasks counter starts empty")
+
+  th:feed("a")
+  th:step()
+  th:feed("comprar pao")
+  th:step()
+  th:feed("\r")
+  th:step()
+  t.eq(th:screen():find("comprar pao", 1, true) ~= nil, true, "added task appears")
+  t.eq(th:screen():find("0/1", 1, true) ~= nil, true, "counter counts one task")
+
+  th:feed(" ")
+  th:step()
+  t.eq(th:screen():find("[x] comprar pao", 1, true) ~= nil, true, "space toggles done")
+  t.eq(th:screen():find("1/1", 1, true) ~= nil, true, "counter counts one done")
+
+  local f = assert(io.open(storage, "r"))
+  local saved = f:read("a")
+  f:close()
+  t.eq(saved, "1\tcomprar pao\n", "task persisted to disk")
+
+  th:feed("zzz")
+  th:step()
+  t.eq(th:screen():find("[x] comprar pao", 1, true), nil, "filter hides non-matching tasks")
+  th:feed("\127\127\127")
+  th:step()
+  t.eq(th:screen():find("[x] comprar pao", 1, true) ~= nil, true, "backspaces clear the filter")
+
+  th:feed("d")
+  th:step()
+  t.eq(th:screen():find("(y/n)", 1, true) ~= nil, true, "delete asks for confirmation")
+  th:feed("n")
+  th:step()
+  t.eq(th:screen():find("[x] comprar pao", 1, true) ~= nil, true, "n keeps the task")
+  th:feed("d")
+  th:step()
+  th:feed("y")
+  th:step()
+  t.eq(th:screen():find("[x] comprar pao", 1, true), nil, "y deletes the task")
+
+  th:feed("q")
+  th:step()
+  t.eq(th.program.running, false, "tasks quits on q")
+  os.remove(storage)
 end

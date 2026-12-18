@@ -48,9 +48,11 @@ local spec = {
 harth.program.new(spec):run()
 ```
 
-Two runnable examples live in `examples/`: `counter.lua` and `filter-list.lua`.
-Run them with `lua examples/counter.lua`; each also exports its program spec
-so tests can drive it headless.
+Three runnable examples live in `examples/`: `counter.lua`, `filter-list.lua`
+and `tasks.lua` - a complete small task manager (add, toggle, filter, delete
+with confirmation, persistence, detail pane, help) that works as a template
+for a real app. Run them with `lua examples/counter.lua`; each also exports
+its program spec so tests can drive it headless.
 
 ## Using from Teal
 
