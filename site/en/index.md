@@ -116,7 +116,7 @@ harth.program.new({
   </thead>
   <tbody>
     <tr class="own">
-      <td><strong>harth</strong></td>
+      <td><strong>harth</strong> <span class="own-mark">✦</span></td>
       <td>pure Lua 5.4</td>
       <td>Elm loop (model / update / view)</td>
       <td>cell diff renderer, components (list, viewport, textinput, help), optional native C driver, Teal</td>
