@@ -52,6 +52,28 @@ Two runnable examples live in `examples/`: `counter.lua` and `filter-list.lua`.
 Run them with `lua examples/counter.lua`; each also exports its program spec
 so tests can drive it headless.
 
+## Using from Teal
+
+harth ships type declarations for the aggregate module: `harth.d.tl` is
+installed next to the Lua modules, so a Teal project with the rock on its
+path gets types for `require("harth")` automatically.
+
+```teal
+local harth = require("harth")
+
+local spec: harth.Spec<Model> = { ... }
+```
+
+`examples/teal/counter.tl` is the counter example in Teal; check it with
+`tl check examples/teal/counter.tl`.
+
+- Only the aggregate module is declared. `require("harth.buffer")` and other
+  sub-module requires are untyped for now.
+- Teal has no optional parameters, so pass `nil` for optional arguments:
+  `harth.layout.text("x", nil)`, `harth.drivers.stty.new(nil)`.
+- Module resolution follows `TL_PATH` (patterns like `LUA_PATH`), e.g.
+  `TL_PATH="/path/to/rock/share/lua/5.4/?.lua;/path/to/rock/share/lua/5.4/?/init.lua" tl check app.tl`.
+
 ## Architecture
 
 - `harth.width` - UTF-8 decoding and display width.
@@ -81,11 +103,13 @@ lua tests/run.lua
 Every `tests/unit/*_spec.lua` file is picked up; each returns
 `function(t)` and asserts with `t.eq(actual, expected, name)`.
 
-CI (`.gitlab-ci.yml`) runs the same command on `lua:5.4`.
+CI (`.gitlab-ci.yml`) runs the same command on `lua:5.4`, plus a Teal job
+that type-checks `harth.d.tl`, `tests/teal/surface.tl` and
+`examples/teal/counter.tl` with the latest Teal from luarocks.
 
 ## Roadmap
 
-- Teal type definitions.
+- Per-module Teal declarations (sub-module requires).
 - LuaJIT support.
 - Windows terminals.
 - Mouse and paste events.

@@ -16,6 +16,10 @@ description = {
 dependencies = { "lua >= 5.4" }
 build = {
   type = "builtin",
+  -- Type declarations ship with the rock; Teal finds them next to the modules.
+  install = {
+    lua = { "harth.d.tl" },
+  },
   modules = {
     harth = "harth/init.lua",
     ["harth.buffer"] = "harth/buffer.lua",
