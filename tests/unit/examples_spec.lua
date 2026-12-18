@@ -139,4 +139,40 @@ return function(t)
   th:step()
   t.eq(th.program.running, false, "tasks quits on q")
   os.remove(storage)
+
+  -- snake: the tutorial game - movement, eating, game over, restart, quit
+  local snake = require("examples.snake")
+  t.eq(type(snake), "table", "snake example is a program spec")
+  snake.random = function(n) return 1 end
+
+  local sh = harness.new(sized(snake, 40, 16))
+  sh:step()
+  t.eq(sh:screen():find("score: 0", 1, true) ~= nil, true, "snake score starts at 0")
+  local head = { x = sh.program.model.snake[1].x, y = sh.program.model.snake[1].y }
+
+  sh:tick(120)
+  t.eq(sh.program.model.snake[1].x, head.x + 1, "snake moves right on a tick")
+
+  local m = sh.program.model
+  m.food = { x = m.snake[1].x + 1, y = m.snake[1].y }
+  local len = #m.snake
+  sh:tick(120)
+  t.eq(sh.program.model.score, 1, "eating scores")
+  t.eq(#sh.program.model.snake, len + 1, "eating grows")
+
+  local wall = sh.program.model.gw
+  sh.program.model.snake = { { x = wall, y = 1 } }
+  sh.program.model.dir = { x = 1, y = 0 }
+  sh:tick(120)
+  t.eq(sh.program.model.over, true, "hitting the wall ends the game")
+  t.eq(sh:screen():find("GAME OVER", 1, true) ~= nil, true, "game over shows")
+
+  sh:key("enter")
+  sh:step()
+  t.eq(sh.program.model.over, false, "enter restarts")
+  t.eq(sh.program.model.score, 0, "restart resets score")
+
+  sh:feed("q")
+  sh:step()
+  t.eq(sh.program.running, false, "snake quits on q")
 end
