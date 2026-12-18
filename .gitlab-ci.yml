@@ -18,13 +18,13 @@ teal:
     - tl check tests/teal/surface.tl
     - tl check examples/teal/counter.tl
 
-# Builds the VitePress documentation site in site/.
+# Builds the VitePress documentation site in docs/.
 docs:
   image: node:20
   script:
-    - cd site
+    - cd docs
     - npm ci
     - npm run docs:build
   artifacts:
     paths:
-      - site/.vitepress/dist
+      - docs/.vitepress/dist

@@ -3,6 +3,6 @@
 lua_modules/
 .luarocks/
 luarocks-build/
-site/node_modules/
-site/.vitepress/dist/
-site/.vitepress/cache/
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

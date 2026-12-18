@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="site/public/logo.svg" alt="harth logo" width="110">
+  <img src="docs/public/logo.svg" alt="harth logo" width="110">
 </p>
 
 <h1 align="center">harth</h1>
@@ -13,7 +13,7 @@ loop with timers and resize handling, reusable components and a headless test
 harness. Nothing to compile, no curses.
 
 <p align="center">
-  <img src="site/public/screenshots/tasks.png" alt="the tasks example running" width="640">
+  <img src="docs/public/screenshots/tasks.png" alt="the tasks example running" width="640">
 </p>
 
 ## Status
@@ -76,14 +76,14 @@ version of the counter.
 
 ## Documentation
 
-The docs site lives in `site/` (VitePress), in Portuguese (root) and English
+The docs site lives in `docs/` (VitePress), in Portuguese (root) and English
 (`/en/`): guide, API reference, examples and the tutorial.
 
 ```sh
-cd site
+cd docs
 npm install
 npm run docs:dev    # local server
-npm run docs:build  # static build in site/.vitepress/dist
+npm run docs:build  # static build in docs/.vitepress/dist
 ```
 
 ## Using from Teal
@@ -150,7 +150,7 @@ job that builds the VitePress site.
 - Performance work on large buffers.
 - More components (table, spinner, progress, textarea).
 
-The docs site's [Roadmap](site/guia/roadmap.md) page carries the same list in
+The docs site's [Roadmap](docs/guia/roadmap.md) page carries the same list in
 more detail.
 
 ## License
