@@ -136,10 +136,12 @@ lua tests/run.lua
 Every `tests/unit/*_spec.lua` file is picked up; each returns
 `function(t)` and asserts with `t.eq(actual, expected, name)`.
 
-CI (`.gitlab-ci.yml`) runs the same command on `lua:5.4`, a Teal job that
-type-checks `harth.d.tl`, `tests/teal/surface.tl` and
-`examples/teal/counter.tl` with the latest Teal from luarocks, and a docs
-job that builds the VitePress site.
+CI runs on GitHub Actions: `.github/workflows/tests.yml` runs the suite on
+every pull request and on pushes to `main`; `.github/workflows/pages.yml`
+builds the docs and deploys them to GitHub Pages
+(https://luaverse.github.io/harth/). The Teal checks
+(`tl check harth.d.tl tests/teal/surface.tl examples/teal/counter.tl`) run
+locally for now.
 
 ## Roadmap
 
