@@ -64,6 +64,7 @@ function program.new(spec)
     started = false,
     closed = false,
     dirty = false,
+    last = nil, -- last rendered Buffer
     w = nil,
     h = nil,
   }, Program)
@@ -172,14 +173,13 @@ function Program:process(now)
   end
 end
 
--- Paint the current view after a change. A model update can reshape the view
--- (wider, narrower, shorter), and a cell diff cannot erase cells the new
--- buffer no longer covers, so a changed frame is painted in full; unchanged
--- frames emit nothing at all.
+-- Paint the current view. `last` is the buffer on screen; a nil `last` (first
+-- frame, or after a resize) makes render.diff produce a full repaint.
 function Program:render()
-  if not self.dirty then return end
+  if not (self.dirty or self.last == nil) then return end
   local buf = self.view(self.model, { w = self.w, h = self.h })
-  local out = render.full(buf)
+  local out = render.diff(self.last, buf)
+  self.last = buf
   self.dirty = false
   if out ~= "" then self.driver:write(out) end
 end
@@ -211,6 +211,7 @@ function Program:step()
   local w, h = self.driver:size()
   if w ~= self.w or h ~= self.h then
     self.w, self.h = w, h
+    self.last = nil -- shrinking is not expressible as a diff: repaint all
     push(self.inbox, msg.resize(w, h))
   end
 

@@ -56,7 +56,7 @@ return function(t)
   d.input[1] = "+"
   p:step()
   local after_key = table.concat(d.written)
-  t.eq(after_key:find("n=1", 1, true) ~= nil, true, "key updates model")
+  t.eq(after_key:sub(#first + 1), "\27[1;3H1", "key updates model via cell diff")
 
   -- quit restores the terminal
   d.input[1] = "q"
