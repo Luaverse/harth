@@ -29,8 +29,3 @@ What exists and what is planned. Nothing here has a deadline - the order is the 
 - More tutorials: a full app, a different game, Teal.
 - Contribution guide and public changelog.
 - Deployed site (GitLab Pages).
-
-## Ideas
-
-- A static site generator in Lua (for docs and tutorials) - on-brand for the Lua community.
-- A project dashboard in Lua built with harth.

@@ -29,8 +29,3 @@ O que já existe e o que está planejado. Nada aqui tem prazo - a ordem é a int
 - Mais tutoriais: um app completo, um jogo diferente, Teal.
 - Guia de contribuição e changelog público.
 - Site publicado (GitLab Pages).
-
-## Ideias
-
-- Um gerador de site estático em Lua (para docs e tutoriais) - on-brand para a comunidade Lua.
-- Um painel de projetos em Lua usando o harth.
