@@ -22,23 +22,49 @@ features:
   - title: Diff renderer
     details: Only the bytes that changed reach the terminal. No flicker, no wasted redraws.
   - title: Genuinely testable
-    details: A built-in headless harness - send keys, control the clock and assert the screen as text.
+    details: harth ships a harness - a fake driver that lets you send keys, control the clock and read the screen as text, with no terminal.
   - title: Pluggable driver
     details: Pure-Lua stty by default; a native POSIX C driver is optional (harth-native).
 ---
 
 ## In use
 
-Real captures (harness output, not mockups):
+Real captures from the repo examples (harness output, not mockups):
 
-**tasks** - the complete example app: filterable list, input, detail pane and persistence:
+::: code-group
 
+```txt [counter]
+count: 2
+
+
+
+
++ increment • - decrement • q quit
 ```
- harth tasks   1/3 done
+
+```txt [filter-list]
+ha
+harth                       harth is a Lua-native TUI fr
+harth-native
+harth-docs                  Every widget speaks the same
+harth-examples              language: a Buffer of cells.
+
+                            Type to filter the project l
+                            Up/down move the selection.
+                            PgUp/PgDn scroll this pane.
+
+                            Press q to quit.
+
+
+up/down select • pgup/pgdn scroll notes • q quit
+```
+
+```txt [tasks]
+ harth tasks   1/3 feitas
 ╭────────────────────────────────────────────────────────────────────╮
-│[x] buy coffee                                                      │
-│[ ] write harth docs                                                │
-│[ ] publish v0.1                                                    │
+│[x] comprar cafe                                                    │
+│[ ] escrever docs do harth                                          │
+│[ ] publicar v0.1                                                   │
 │                                                                    │
 │                                                                    │
 │                                                                    │
@@ -46,19 +72,17 @@ Real captures (harness output, not mockups):
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭────────────────────────────────────────────────────────────────────╮
-│Title: publish v0.1                                                 │
-│Status: pending                                                     │
-│Position: 3 of 3                                                    │
-│Total: 3 task(s)                                                    │
+│Titulo: publicar v0.1                                               │
+│Status: pendente                                                    │
+│Posicao: 3 de 3                                                     │
+│Total: 3 tarefa(s)                                                  │
 ╰────────────────────────────────────────────────────────────────────╯
 
 a add • space/enter toggle • d delete • tab detail • ? help • q quit
- done: buy coffee
+ feita: comprar cafe
 ```
 
-**snake** - the tutorial game:
-
-```
+```txt [snake]
  snake   score: 0
 ╭──────────────────────────────────────────────────────╮
 │●                                                     │
@@ -74,8 +98,10 @@ a add • space/enter toggle • d delete • tab detail • ? help • q quit
 │                                                      │
 │                                                      │
 ╰──────────────────────────────────────────────────────╯
- ←↑↓→/hjkl move · enter restart · q quit
+ ←↑↓→/hjkl mover · enter reiniciar · q sair
 ```
+
+:::
 
 ## A simple interface
 
@@ -114,15 +140,16 @@ What each piece does:
 
 ## Comparison with other Lua TUI libs
 
-| | harth | LTUI | lua-curses | terminal.lua | lua-tui |
-|---|---|---|---|---|---|
-| Dependency | none | ncurses (lua-curses) | ncurses | pure Lua | pure Lua |
-| Model | Elm loop (model/update/view) | widget/menu tree | you draw with curses | minimalist UI | prompt helpers |
-| Diff renderer | yes (cells) | via ncurses | via ncurses | not documented | no |
-| Components | list, viewport, textinput, help | rich widgets (menus, dialogs) | none | basic | headers, prompts, progress |
-| Headless testing | built-in harness | not documented | not documented | not documented | not documented |
-| Optional native driver | harth-native (C) | C underneath | C | no | no |
-| Docs | guide + API + examples + tutorial | not documented | not documented | not documented | not documented |
-| Platform | POSIX (Windows on the roadmap) | cross-platform | cross-platform | cross-platform | cross-platform |
+| Lib | Dependency | Model | Highlights | Headless testing |
+|---|---|---|---|---|
+| **harth** | none | Elm loop (model/update/view) | cell diff renderer, components (list, viewport, textinput, help), optional native C driver | built-in harness |
+| LTUI | ncurses (lua-curses) | widget/menu tree | rich widgets (menus, dialogs), used by xmake | not documented |
+| lua-curses | ncurses | you draw with curses | full control, low level | not documented |
+| terminal.lua | pure Lua | minimalist UI | no dependencies | not documented |
+| lua-tui | pure Lua | prompt helpers | headers, prompts, progress bars | not documented |
 
-Based on what each project publishes today - corrections are welcome.
+Based on what each project publishes today - corrections are welcome. harth is POSIX-first (Windows is on the roadmap).
+
+## License
+
+MIT © 2026 Jorge - the full text is in the repository's `LICENSE`.

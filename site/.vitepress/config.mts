@@ -132,6 +132,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: "/logo.svg",
+    footer: { message: "harth · MIT License", copyright: "© 2026 Jorge" },
     search: { provider: "local" },
     sidebar: Object.assign({}, ptSidebar, enSidebar),
     returnToTopLabel: "Voltar ao topo",

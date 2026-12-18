@@ -22,18 +22,44 @@ features:
   - title: Renderer com diff
     details: Só os bytes que mudaram vão para o terminal. Sem flicker, sem redesenho desnecessário.
   - title: Testável de verdade
-    details: Harness headless embutido - mande teclas, controle o relógio e asserta a tela como texto.
+    details: O harth inclui um harness - um driver falso que deixa você mandar teclas, controlar o relógio e ler a tela como texto, sem terminal.
   - title: Driver plugável
     details: stty puro em Lua por padrão; um driver POSIX nativo em C é opcional (harth-native).
 ---
 
 ## Em uso
 
-Capturas reais (saída do harness, não mockups):
+Capturas reais dos exemplos do repo (saída do harness, não mockups):
 
-**tasks** - o app de exemplo completo: lista com filtro, input, painel de detalhe e persistência:
+::: code-group
 
+```txt [counter]
+count: 2
+
+
+
+
++ increment • - decrement • q quit
 ```
+
+```txt [filter-list]
+ha
+harth                       harth is a Lua-native TUI fr
+harth-native
+harth-docs                  Every widget speaks the same
+harth-examples              language: a Buffer of cells.
+
+                            Type to filter the project l
+                            Up/down move the selection.
+                            PgUp/PgDn scroll this pane.
+
+                            Press q to quit.
+
+
+up/down select • pgup/pgdn scroll notes • q quit
+```
+
+```txt [tasks]
  harth tasks   1/3 feitas
 ╭────────────────────────────────────────────────────────────────────╮
 │[x] comprar cafe                                                    │
@@ -56,9 +82,7 @@ a add • space/enter toggle • d delete • tab detail • ? help • q quit
  feita: comprar cafe
 ```
 
-**snake** - o jogo do tutorial:
-
-```
+```txt [snake]
  snake   score: 0
 ╭──────────────────────────────────────────────────────╮
 │●                                                     │
@@ -76,6 +100,8 @@ a add • space/enter toggle • d delete • tab detail • ? help • q quit
 ╰──────────────────────────────────────────────────────╯
  ←↑↓→/hjkl mover · enter reiniciar · q sair
 ```
+
+:::
 
 ## Uma interface simples
 
@@ -114,15 +140,16 @@ O que cada peça faz:
 
 ## Comparação com outras libs de TUI em Lua
 
-| | harth | LTUI | lua-curses | terminal.lua | lua-tui |
-|---|---|---|---|---|---|
-| Dependência | nenhuma | ncurses (lua-curses) | ncurses | Lua puro | Lua puro |
-| Modelo | loop Elm (model/update/view) | árvore de widgets/menus | você desenha com curses | UI minimalista | helpers de prompt |
-| Renderer com diff | sim (células) | via ncurses | via ncurses | não documentado | não |
-| Componentes | list, viewport, textinput, help | widgets ricos (menus, diálogos) | nenhum | básico | headers, prompts, progress |
-| Teste headless | harness embutido | não documentado | não documentado | não documentado | não documentado |
-| Driver nativo opcional | harth-native (C) | é C por baixo | é C | não | não |
-| Docs | guia + API + exemplos + tutorial | não documentado | não documentado | não documentado | não documentado |
-| Plataforma | POSIX (Windows no roadmap) | multiplataforma | multiplataforma | multiplataforma | multiplataforma |
+| Lib | Dependência | Modelo | Destaques | Teste headless |
+|---|---|---|---|---|
+| **harth** | nenhuma | loop Elm (model/update/view) | diff renderer de células, componentes (list, viewport, textinput, help), driver nativo opcional em C | harness embutido |
+| LTUI | ncurses (lua-curses) | árvore de widgets/menus | widgets ricos (menus, diálogos), usado pelo xmake | não documentado |
+| lua-curses | ncurses | você desenha com curses | controle total, baixo nível | não documentado |
+| terminal.lua | Lua puro | UI minimalista | sem dependências | não documentado |
+| lua-tui | Lua puro | helpers de prompt | headers, prompts, progress bars | não documentado |
 
-Baseado no que cada projeto publica hoje - correções são bem-vindas.
+Baseado no que cada projeto publica hoje - correções são bem-vindas. O harth é POSIX primeiro (Windows está no roadmap).
+
+## Licença
+
+MIT © 2026 Jorge - o texto completo está no `LICENSE` do repositório.
