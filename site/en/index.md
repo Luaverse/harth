@@ -67,27 +67,11 @@ through the harness - that is what `tests/unit/examples_spec.lua` does.
 <div class="split">
 <div class="split-text">
 
-**What it does:** opens a box with a counter - `+` and `-` change the number and `q` quits.
+A harth interface is a loop around three functions. `init` returns the **model** - the app state, your table. `update(msg, model)` receives each **message** (a key, a terminal resize, a timer, or anything you invent) and returns the new model. `view(model, size)` draws the model into a **Buffer** - a grid of cells with a character and a style - and `program` compares that frame with the previous one and writes only what changed to the terminal through a **driver**.
 
-Under the hood:
+The rest of the code is detail on top: `style` defines colors and attributes (interned ids), `layout` composes Buffers (`text`, `vjoin`, `box`, `place`...), `components` are ready widgets and `cmd` are effects that come back as messages.
 
-- `harth.program.new{...}` builds the loop and `:run()` drives the terminal: alternate screen, raw mode, and guaranteed restore on exit (errors included).
-- `init` returns the initial model, here `{ n = 0 }` - the model is just your table.
-- `update` receives every message (`{ type = "key", name = "+" }`, resize, timer...) and mutates the model.
-- `view` builds the Buffer: `ui.text` makes lines, `ui.vjoin` stacks them, `ui.box` adds a border and padding, and `ui.place` centers it in the terminal size.
-- `cmd.quit()` queues the shutdown; the loop stops after that message goes through `update`.
-
-**Anatomy of a harth interface**
-
-- **Model** - the app state, your table.
-- **Msg** - events: key, resize, timer or your own messages.
-- **update(msg, model)** - the only function that changes the state.
-- **view(model, size) → Buffer** - draws the state; `text`/`vjoin`/`box`/`place` compose and `style` sets colors.
-- **Driver** - reads and writes the terminal; the loop (`program`) wires it all.
-
-```
-keyboard → driver → input → Msg → update → Model → view → Buffer → render (diff) → driver → terminal
-```
+In this example a box shows a counter: `+` and `-` change the number and `q` quits. Save it as `counter.lua` and run `lua counter.lua`.
 
 </div>
 <div class="split-code">

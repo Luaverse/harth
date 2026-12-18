@@ -67,27 +67,11 @@ pelo harness - é o que `tests/unit/examples_spec.lua` faz.
 <div class="split">
 <div class="split-text">
 
-**O que ele faz:** abre uma caixa com um contador - `+` e `-` mudam o número e `q` encerra.
+Uma interface harth é um loop em volta de três funções. `init` devolve o **model** - o estado do app, uma tabela sua. `update(msg, model)` recebe cada **mensagem** (uma tecla, um resize do terminal, um timer, ou qualquer coisa que você inventar) e devolve o novo model. `view(model, size)` desenha o model num **Buffer** - uma grade de células com caractere e estilo - e cabe ao `program` comparar esse frame com o anterior e escrever no terminal só o que mudou, através de um **driver**.
 
-Por dentro:
+O resto do código é detalhe em cima disso: `style` define cores e atributos (ids internados), `layout` compõe Buffers (`text`, `vjoin`, `box`, `place`...), `components` são widgets prontos e `cmd` são efeitos que voltam como mensagens.
 
-- `harth.program.new{...}` monta o loop e `:run()` liga o terminal: tela alternativa, modo raw e restauração garantida na saída (até em erro).
-- `init` devolve o model inicial, aqui `{ n = 0 }` - o model é só uma tabela sua.
-- `update` recebe cada mensagem (`{ type = "key", name = "+" }`, resize, timer...) e muta o model.
-- `view` monta o Buffer: `ui.text` cria as linhas, `ui.vjoin` empilha, `ui.box` põe borda e padding, e `ui.place` centraliza no tamanho do terminal.
-- `cmd.quit()` enfileira o encerramento; o loop para depois que essa mensagem passa pelo `update`.
-
-**Anatomia de uma interface harth**
-
-- **Model** - o estado do app, uma tabela sua.
-- **Msg** - eventos: tecla, resize, timer ou mensagens suas.
-- **update(msg, model)** - a única função que muda o estado.
-- **view(model, size) → Buffer** - desenha o estado; `text`/`vjoin`/`box`/`place` compõem e `style` define cores.
-- **Driver** - lê e escreve no terminal; o loop (`program`) liga tudo.
-
-```
-teclado → driver → input → Msg → update → Model → view → Buffer → render (diff) → driver → terminal
-```
+Neste exemplo, uma caixa mostra um contador: `+` e `-` mudam o número e `q` encerra. Salve como `counter.lua` e rode com `lua counter.lua`.
 
 </div>
 <div class="split-code">
