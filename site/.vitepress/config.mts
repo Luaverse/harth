@@ -133,6 +133,7 @@ export default defineConfig({
   themeConfig: {
     logo: "/logo.svg",
     search: { provider: "local" },
+    sidebar: Object.assign({}, ptSidebar, enSidebar),
     returnToTopLabel: "Voltar ao topo",
     sidebarMenuLabel: "Menu",
     darkModeSwitchLabel: "Tema",
@@ -145,7 +146,6 @@ export default defineConfig({
           { text: "Exemplos", link: "/exemplos/" },
           { text: "Tutorial", link: "/tutorial/" },
         ],
-        sidebar: ptSidebar,
         outline: { label: "Nesta página", level: [2, 3] },
         docFooter: { prev: "Anterior", next: "Próximo" },
       },
@@ -156,7 +156,6 @@ export default defineConfig({
           { text: "Examples", link: "/en/examples/" },
           { text: "Tutorial", link: "/en/tutorial/" },
         ],
-        sidebar: enSidebar,
         outline: { label: "On this page", level: [2, 3] },
         docFooter: { prev: "Previous", next: "Next" },
       },
