@@ -17,3 +17,15 @@ teal:
     - tl check harth.d.tl
     - tl check tests/teal/surface.tl
     - tl check examples/teal/counter.tl
+
+# Builds the mdBook tutorial in book/ with a pinned prebuilt binary.
+docs:
+  image: lua:5.4
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq curl tar
+  script:
+    - curl -sL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar xz
+    - ./mdbook build book
+  artifacts:
+    paths:
+      - book/book
