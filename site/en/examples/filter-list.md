@@ -1,5 +1,7 @@
 # filter-list
 
+![filter-list](/screenshots/filter-list.svg)
+
 A project list with a typed filter, notes in a viewport and a detail pane.
 
 ```sh

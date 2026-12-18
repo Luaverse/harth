@@ -1,5 +1,7 @@
 # counter
 
+![counter](/screenshots/counter.svg)
+
 The smallest harth app: a number changed with `+`/`-`, `q` quits.
 
 ```sh

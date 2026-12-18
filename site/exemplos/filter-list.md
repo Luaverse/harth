@@ -1,5 +1,7 @@
 # filter-list
 
+![filter-list](/screenshots/filter-list.svg)
+
 Lista de projetos com filtro digitado, notas num viewport e painel de detalhe.
 
 ```sh

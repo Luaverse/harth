@@ -1,5 +1,7 @@
 # tasks
 
+![tasks](/screenshots/tasks.svg)
+
 Um gerenciador de tarefas completo - o template para um app de verdade:
 lista com filtro, input de texto, painel de detalhe em viewport, modal de
 confirmação, ajuda e persistência em arquivo.
