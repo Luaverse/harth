@@ -86,6 +86,10 @@ npm run docs:dev    # local server
 npm run docs:build  # static build in docs/.vitepress/dist
 ```
 
+The build defaults to `base = "/"`; the GitHub Pages workflow builds with
+`DOCS_BASE=/harth/` because the project site is served under
+`https://luaverse.github.io/harth/`.
+
 ## Using from Teal
 
 harth ships type declarations for the aggregate module: `harth.d.tl` is

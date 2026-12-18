@@ -124,9 +124,13 @@ const enSidebar = {
   ],
 }
 
+// Where the site is mounted. "/" for local dev and preview; the GitHub Pages
+// workflow sets DOCS_BASE="/harth/" because the project site lives under
+// https://luaverse.github.io/harth/.
+const base = process.env.DOCS_BASE || "/"
+
 export default defineConfig({
-  // GitHub Pages project site: https://luaverse.github.io/harth/
-  base: "/harth/",
+  base,
   title: "harth",
   description: "A zero-dependency terminal UI framework in Lua",
   head: [["meta", { name: "theme-color", content: "#2e7d32" }]],
