@@ -1,8 +1,0 @@
-[book]
-title = "harth: um mini jogo em Lua"
-authors = ["Jorge"]
-language = "pt-BR"
-src = "src"
-
-[output.html]
-default-theme = "ayu"

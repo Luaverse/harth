@@ -18,14 +18,13 @@ teal:
     - tl check tests/teal/surface.tl
     - tl check examples/teal/counter.tl
 
-# Builds the mdBook tutorial in book/ with a pinned prebuilt binary.
+# Builds the VitePress documentation site in site/.
 docs:
-  image: lua:5.4
-  before_script:
-    - apt-get update -qq && apt-get install -y -qq curl tar
+  image: node:20
   script:
-    - curl -sL https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz | tar xz
-    - ./mdbook build book
+    - cd site
+    - npm ci
+    - npm run docs:build
   artifacts:
     paths:
-      - book/book
+      - site/.vitepress/dist
