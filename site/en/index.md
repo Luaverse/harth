@@ -67,7 +67,10 @@ harth.program.new({
   end,
   view = function(model, size)
     local body = ui.box{
-      child = ui.vjoin(ui.text("counter: " .. model.n), ui.text("+/- changes · q quits")),
+      child = ui.vjoin(
+        ui.text("counter: " .. model.n),
+        ui.text("+/- changes · q quits")
+      ),
       border = "rounded",
       padding = 1,
     }

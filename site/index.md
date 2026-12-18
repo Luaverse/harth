@@ -67,7 +67,10 @@ harth.program.new({
   end,
   view = function(model, size)
     local body = ui.box{
-      child = ui.vjoin(ui.text("contador: " .. model.n), ui.text("+/- muda · q sai")),
+      child = ui.vjoin(
+        ui.text("contador: " .. model.n),
+        ui.text("+/- muda · q sai")
+      ),
       border = "rounded",
       padding = 1,
     }
