@@ -26,8 +26,6 @@ jobs:
           cache-dependency-path: docs/package-lock.json
       - name: Build the docs
         working-directory: docs
-        env:
-          DOCS_BASE: /harth/
         run: |
           npm ci
           npm run docs:build

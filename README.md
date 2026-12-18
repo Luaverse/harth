@@ -86,9 +86,8 @@ npm run docs:dev    # local server
 npm run docs:build  # static build in docs/.vitepress/dist
 ```
 
-The build defaults to `base = "/"`; the GitHub Pages workflow builds with
-`DOCS_BASE=/harth/` because the project site is served under
-`https://luaverse.github.io/harth/`.
+The build defaults to `base = "/"` (set `DOCS_BASE` when the site is served
+from a subpath, e.g. `DOCS_BASE=/harth/` for a project page).
 
 ## Using from Teal
 
