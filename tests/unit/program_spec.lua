@@ -123,4 +123,60 @@ return function(t)
   local n_written = #d6.written
   p6:step() -- no input, no change
   t.eq(#d6.written, n_written, "unchanged frame writes nothing")
+
+  -- shrinking the view buffer must clear and repaint, not diff (final review
+  -- #1). The write log is checked because the headless screen() only sees the
+  -- virtual terminal, which would hide stale cells anyway.
+  local d7 = fake_driver()
+  local p7 = program.new({
+    driver = d7,
+    init = function() return { n = 10 } end,
+    update = function(m, model)
+      if m.type == "key" and m.name == "-" then model.n = model.n - 1 end
+      return model
+    end,
+    view = function(model) return layout.text("n=" .. model.n) end,
+  })
+  p7:step()
+  local painted7 = #d7.written
+  d7.input[1] = "-"
+  p7:step()
+  local repaint7 = d7.written[painted7 + 1] or ""
+  t.eq(repaint7:sub(1, 4), "\27[2J", "width shrink clears the screen")
+  t.eq(repaint7:find("\27[1;1Hn=9", 1, true) ~= nil, true, "width shrink repaints every cell")
+
+  -- the same for a height shrink: the dropped row must disappear
+  local d8 = fake_driver()
+  local p8 = program.new({
+    driver = d8,
+    init = function() return { lines = { "a", "b" } } end,
+    update = function(m, model) if m.type == "key" then model.lines = { "a" } end return model end,
+    view = function(model)
+      local parts = {}
+      for _, line in ipairs(model.lines) do parts[#parts + 1] = layout.text(line) end
+      return layout.vjoin(table.unpack(parts))
+    end,
+  })
+  p8:step()
+  local painted8 = #d8.written
+  d8.input[1] = "x"
+  p8:step()
+  local repaint8 = d8.written[painted8 + 1]
+  t.eq(repaint8 and repaint8:sub(1, 4), "\27[2J", "height shrink clears the screen")
+
+  -- reusing one buffer in view silently freezes the UI, so it must raise
+  -- (final review #2)
+  local d9 = fake_driver()
+  local cached = layout.text("cached")
+  local p9 = program.new({
+    driver = d9,
+    init = function() return {} end,
+    update = function() return {} end,
+    view = function() return cached end,
+  })
+  p9:step()
+  d9.input[1] = "x"
+  local ok9, err9 = pcall(function() p9:step() end)
+  t.eq(ok9, false, "reused view buffer raises")
+  t.eq(tostring(err9):find("fresh Buffer", 1, true) ~= nil, true, "error explains the fresh-buffer contract")
 end

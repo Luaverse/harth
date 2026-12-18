@@ -12,6 +12,9 @@
 --   view(model, size)  -> Buffer      (size = { w = width, h = height })
 --   driver             -> see below
 --
+-- view must return a fresh Buffer each frame: the program keeps the last one
+-- to diff against, so returning a cached table would freeze the UI.
+--
 -- The driver is duck-typed: read(timeout_ms) -> string ("" on timeout) or nil
 -- on EOF; write(s); size() -> w, h; rawmode(on); optional now_ms() -> number.
 
@@ -174,11 +177,21 @@ function Program:process(now)
 end
 
 -- Paint the current view. `last` is the buffer on screen; a nil `last` (first
--- frame, or after a resize) makes render.diff produce a full repaint.
+-- frame, or after a resize) makes render.diff produce a full repaint. A
+-- buffer smaller than the last one (width or height) cannot be expressed as a
+-- diff, so it clears the screen and repaints everything instead.
 function Program:render()
   if not (self.dirty or self.last == nil) then return end
   local buf = self.view(self.model, { w = self.w, h = self.h })
-  local out = render.diff(self.last, buf)
+  if buf == self.last then
+    error("harth.program: view must return a fresh Buffer each frame", 2)
+  end
+  local out
+  if self.last and (buf.w < self.last.w or buf.h < self.last.h) then
+    out = "\27[2J" .. render.full(buf)
+  else
+    out = render.diff(self.last, buf)
+  end
   self.last = buf
   self.dirty = false
   if out ~= "" then self.driver:write(out) end

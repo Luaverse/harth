@@ -8,8 +8,8 @@ harness. Nothing to compile, no curses.
 
 ## Status
 
-v0.1. The core is complete; the optional native driver (`harth-native`) is on
-the roadmap.
+v0.1. The core is complete, and the optional native driver ships as a separate
+rock (`harth-native`, built from `native/`).
 
 ## Install
 
@@ -66,9 +66,11 @@ so tests can drive it headless.
 - `harth.components` - list (filter + pagination), viewport, textinput, help.
 - `harth.test.harness` - headless driver for tests.
 - `harth.drivers.stty` - the default pure-Lua terminal driver.
+- `harth.drivers.native` - optional wrapper around the `harth-native` C module.
 
-The public API is one table: `require("harth")` exposes all of the above, plus
-`harth.ui` (layout functions + style) for view code.
+The public API is one table: `require("harth")` exposes the modules above
+except `harth.render` and `harth.input`, which are internal, plus `harth.ui`
+(layout functions + style) for view code.
 
 ## Testing
 

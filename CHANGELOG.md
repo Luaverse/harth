@@ -19,6 +19,9 @@ The format follows Keep a Changelog; versions follow SemVer.
 - Components: `list` (filter + pagination), `viewport`, `textinput`, `help`.
 - `harth.test.harness`: headless driver for tests.
 - `harth.drivers.stty`: pure-Lua terminal driver.
+- `harth.drivers.native`: Lua wrapper around the optional `harth_native` C module.
+- `native/harth_native.c` and its rockspec: the optional `harth-native` POSIX
+  driver (raw mode, poll-based read, window size, monotonic clock).
 - `harth/init.lua`: the public API table (`harth.*`, `harth.ui`, `harth.components.*`).
 - Examples: `examples/counter.lua`, `examples/filter-list.lua`.
 - README, GitLab CI and LuaRocks packaging metadata.
