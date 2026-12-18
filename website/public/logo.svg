@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="harth">
+  <!-- terminal window -->
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="#16161e" stroke="#3b4261" stroke-width="4"/>
+  <!-- window dots -->
+  <circle cx="26" cy="26" r="4" fill="#f7768e"/>
+  <circle cx="40" cy="26" r="4" fill="#e0af68"/>
+  <circle cx="54" cy="26" r="4" fill="#9ece6a"/>
+  <!-- waterline -->
+  <line x1="18" y1="80" x2="110" y2="80" stroke="#7aa2f7" stroke-width="2" opacity="0.8"/>
+  <!-- submerged mass -->
+  <path d="M38 80 L90 80 L100 98 L84 108 L56 106 L34 96 Z" fill="#7aa2f7" opacity="0.3"/>
+  <path d="M50 80 L78 80 L86 94 L70 102 L52 98 Z" fill="#7aa2f7" opacity="0.35"/>
+  <!-- tip above the water -->
+  <path d="M64 38 L78 64 L72 64 L84 80 L44 80 L56 64 L50 64 Z" fill="#c0caf5"/>
+  <path d="M64 38 L70 50 L64 60 L58 50 Z" fill="#73daca" opacity="0.85"/>
+</svg>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/public/logo.svg" alt="harth logo" width="110">
+  <img src="website/public/logo.svg" alt="harth logo" width="110">
 </p>
 
 <h1 align="center">harth</h1>
@@ -13,7 +13,7 @@ loop with timers and resize handling, reusable components and a headless test
 harness. Nothing to compile, no curses.
 
 <p align="center">
-  <img src="docs/public/screenshots/tasks.png" alt="the tasks example running" width="640">
+  <img src="website/public/screenshots/tasks.png" alt="the tasks example running" width="640">
 </p>
 
 ## Status
@@ -76,18 +76,27 @@ version of the counter.
 
 ## Documentation
 
-The docs site lives in `docs/` (VitePress), in Portuguese (root) and English
+The docs site source lives in `website/` (VitePress), in Portuguese (root) and English
 (`/en/`): guide, API reference, examples and the tutorial.
 
 ```sh
-cd docs
+cd website
 npm install
 npm run docs:dev    # local server
-npm run docs:build  # static build in docs/.vitepress/dist
+npm run docs:build  # static build in website/.vitepress/dist
 ```
 
 The build defaults to `base = "/"` (set `DOCS_BASE` when the site is served
 from a subpath, e.g. `DOCS_BASE=/harth/` for a project page).
+
+The built site is committed to `docs/`, which is the folder GitHub Pages
+serves (Settings → Pages → deploy from branch `main`, folder `/docs`). After
+changing the docs source, rebuild and copy:
+
+```sh
+cd website && npm run docs:build && cd ..
+rm -rf docs && cp -r website/.vitepress/dist docs && touch docs/.nojekyll
+```
 
 ## Using from Teal
 
@@ -155,7 +164,7 @@ locally for now.
 - Performance work on large buffers.
 - More components (table, spinner, progress, textarea).
 
-The docs site's [Roadmap](docs/guia/roadmap.md) page carries the same list in
+The docs site's [Roadmap](website/guia/roadmap.md) page carries the same list in
 more detail.
 
 ## License
