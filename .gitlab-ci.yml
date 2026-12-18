@@ -1,0 +1,7 @@
+# Runs the zero-dependency test suite on Lua 5.4.
+# (The repository is local-only for now; adjust the image or platform when
+# the project gets a public remote.)
+test:
+  image: lua:5.4
+  script:
+    - lua tests/run.lua
