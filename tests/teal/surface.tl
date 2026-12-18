@@ -40,3 +40,14 @@ local _ = harth.components.textinput.new
 local _ = harth.components.help.new
 local _ = harth.test.harness.new
 local _ = harth.drivers.stty.new
+
+local _ = harth.style.set_profile
+local _ = harth.style.profile
+local _ = harth.ui.hjoin
+local _ = harth.ui.vjoin
+local _ = harth.ui.place
+local _ = harth.ui.wrap
+local _ = harth.ui.truncate
+local _ = harth.ui.sgr
+local _ = harth.ui.none
+local _ = harth.ui.reset

@@ -10,9 +10,10 @@ local record harth
 
   record Msg
     type: string
-    name: string
-    w: number
-    h: number
+    name: string | nil
+    w: number | nil
+    h: number | nil
+    seq: string | nil
   end
 
   record Context
@@ -39,12 +40,17 @@ local record harth
 
   type Style = integer
 
-  record Driver
+  -- now_ms is an optional capability, not part of the base contract: the
+  -- program uses it only when present. A driver that has it declares its own
+  -- extending record, e.g.
+  --   local record ClockedDriver is harth.Driver
+  --     now_ms: function(self: ClockedDriver): number
+  --   end
+  interface Driver
     read: function(self: Driver, timeout_ms: number): string
     write: function(self: Driver, s: string)
     size: function(self: Driver): number, number
     rawmode: function(self: Driver, on: boolean)
-    now_ms: function(self: Driver): number | nil
   end
 
   record Spec<Model>
