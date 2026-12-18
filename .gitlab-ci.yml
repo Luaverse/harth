@@ -5,3 +5,15 @@ test:
   image: lua:5.4
   script:
     - lua tests/run.lua
+
+# Type-checks the Teal declaration and everything that uses it, with the
+# latest Teal from luarocks (no version pin on purpose).
+teal:
+  image: lua:5.4
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq luarocks gcc
+  script:
+    - luarocks install tl
+    - tl check harth.d.tl
+    - tl check tests/teal/surface.tl
+    - tl check examples/teal/counter.tl
