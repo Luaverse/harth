@@ -1,15 +1,26 @@
-# harth
+<p align="center">
+  <img src="site/public/logo.svg" alt="harth logo" width="110">
+</p>
 
-A Lua-native terminal UI framework. Zero dependencies, pure Lua 5.4, POSIX terminals.
+<h1 align="center">harth</h1>
+
+<p align="center">
+  A Lua-native terminal UI framework. Zero dependencies, pure Lua 5.4, POSIX terminals.
+</p>
 
 harth gives you a styled cell buffer, composable layout, an Elm-style program
 loop with timers and resize handling, reusable components and a headless test
 harness. Nothing to compile, no curses.
 
+<p align="center">
+  <img src="site/public/screenshots/tasks.png" alt="the tasks example running" width="640">
+</p>
+
 ## Status
 
-v0.1. The core is complete, and the optional native driver ships as a separate
-rock (`harth-native`, built from `native/`).
+v0.1, complete: pure-Lua core, components, headless harness, Teal type
+declarations, documentation site (PT/EN) and tutorial. The optional native
+driver ships as a separate rock (`harth-native`, built from `native/`).
 
 ## Install
 
@@ -48,11 +59,32 @@ local spec = {
 harth.program.new(spec):run()
 ```
 
-Three runnable examples live in `examples/`: `counter.lua`, `filter-list.lua`
-and `tasks.lua` - a complete small task manager (add, toggle, filter, delete
-with confirmation, persistence, detail pane, help) that works as a template
-for a real app. Run them with `lua examples/counter.lua`; each also exports
-its program spec so tests can drive it headless.
+## Examples
+
+Four runnable examples in `examples/`, from minimal to complete:
+
+| Example | What it shows |
+|---|---|
+| `counter.lua` | the minimum: model, update, view |
+| `filter-list.lua` | list with filter, viewport and detail pane |
+| `tasks.lua` | a complete app: input, confirmation, help, file persistence |
+| `snake.lua` | the tutorial game: timers, collision, game over |
+
+Run any of them with `lua examples/<name>.lua`; each also exports its program
+spec so tests can drive it headless. `examples/teal/counter.tl` is the Teal
+version of the counter.
+
+## Documentation
+
+The docs site lives in `site/` (VitePress), in Portuguese (root) and English
+(`/en/`): guide, API reference, examples and the tutorial.
+
+```sh
+cd site
+npm install
+npm run docs:dev    # local server
+npm run docs:build  # static build in site/.vitepress/dist
+```
 
 ## Using from Teal
 
@@ -66,8 +98,7 @@ local harth = require("harth")
 local spec: harth.Spec<Model> = { ... }
 ```
 
-`examples/teal/counter.tl` is the counter example in Teal; check it with
-`tl check examples/teal/counter.tl`.
+Check the Teal example with `tl check examples/teal/counter.tl`.
 
 - Only the aggregate module is declared. `require("harth.buffer")` and other
   sub-module requires are untyped for now.
@@ -93,8 +124,8 @@ local spec: harth.Spec<Model> = { ... }
 - `harth.drivers.native` - optional wrapper around the `harth-native` C module.
 
 The public API is one table: `require("harth")` exposes the modules above
-except `harth.render` and `harth.input`, which are internal, plus `harth.ui`
-(layout functions + style) for view code.
+except `harth.render` (internal) and the optional native driver, plus
+`harth.ui` (layout functions + style) for view code.
 
 ## Testing
 
@@ -105,9 +136,10 @@ lua tests/run.lua
 Every `tests/unit/*_spec.lua` file is picked up; each returns
 `function(t)` and asserts with `t.eq(actual, expected, name)`.
 
-CI (`.gitlab-ci.yml`) runs the same command on `lua:5.4`, plus a Teal job
-that type-checks `harth.d.tl`, `tests/teal/surface.tl` and
-`examples/teal/counter.tl` with the latest Teal from luarocks.
+CI (`.gitlab-ci.yml`) runs the same command on `lua:5.4`, a Teal job that
+type-checks `harth.d.tl`, `tests/teal/surface.tl` and
+`examples/teal/counter.tl` with the latest Teal from luarocks, and a docs
+job that builds the VitePress site.
 
 ## Roadmap
 
@@ -116,3 +148,11 @@ that type-checks `harth.d.tl`, `tests/teal/surface.tl` and
 - Windows terminals.
 - Mouse and paste events.
 - Performance work on large buffers.
+- More components (table, spinner, progress, textarea).
+
+The docs site's [Roadmap](site/guia/roadmap.md) page carries the same list in
+more detail.
+
+## License
+
+MIT © 2026 Jorge - see [LICENSE](LICENSE).
