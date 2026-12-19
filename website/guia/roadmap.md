@@ -20,7 +20,7 @@ O que já existe e o que está planejado. Nada aqui tem prazo - a ordem é a int
 - **Mouse e bracketed paste** no parser de entrada.
 - **Performance** - profiling do renderer/buffer antes de qualquer otimização.
 - **Mais componentes** - table, spinner, progress, textarea.
-- **Publicação** - remote no GitLab e url real nos rockspecs.
+- **Publicação** - url real nos rockspecs (o remote já é github.com/Luaverse/harth).
 - **macOS** - verificar o build do driver nativo (hoje só Linux foi validado).
 
 ## Documentação
@@ -28,4 +28,4 @@ O que já existe e o que está planejado. Nada aqui tem prazo - a ordem é a int
 - Página de cada módulo com exemplos completos (hoje a API é agrupada por área).
 - Mais tutoriais: um app completo, um jogo diferente, Teal.
 - Guia de contribuição e changelog público.
-- Site publicado (GitLab Pages).
+- CI do site dedicado (hoje o `docs/` buildado é servido pelo GitHub Pages).

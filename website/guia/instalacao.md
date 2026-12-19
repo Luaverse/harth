@@ -52,4 +52,4 @@ harth.program.new(app):run()
 
 O harth publica `harth.d.tl` junto com o rock. Projetos Teal recebem tipos
 para `require("harth")` automaticamente. Detalhes no
-[README](https://gitlab.com/jorgeluisrezende/harth) do repositório.
+[README](https://github.com/Luaverse/harth) do repositório.
