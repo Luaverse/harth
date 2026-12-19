@@ -1,1 +1,0 @@
-import{_ as e,o as a,c as d,a2 as o}from"./chunks/framework.BHh_Wo17.js";const u=JSON.parse('{"title":"API","description":"","frontmatter":{},"headers":[],"relativePath":"api/index.md","filePath":"api/index.md"}'),r={name:"api/index.md"};function i(s,t,h,c,n,l){return a(),d("div",null,[...t[0]||(t[0]=[o("",7)])])}const m=e(r,[["render",i]]);export{u as __pageData,m as default};

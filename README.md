@@ -90,11 +90,13 @@ The build defaults to `base = "/"` (set `DOCS_BASE` when the site is served
 from a subpath, e.g. `DOCS_BASE=/harth/` for a project page).
 
 The built site is committed to `docs/`, which is the folder GitHub Pages
-serves (Settings → Pages → deploy from branch `main`, folder `/docs`). After
-changing the docs source, rebuild and copy:
+serves (Settings → Pages → deploy from branch `main`, folder `/docs`) at
+`https://luaverse.github.io/harth/`. Because the site lives under a subpath,
+the Pages build must set the base; after changing the docs source, rebuild
+and copy:
 
 ```sh
-cd website && npm run docs:build && cd ..
+cd website && npm run docs:build:pages && cd ..
 rm -rf docs && cp -r website/.vitepress/dist docs && touch docs/.nojekyll
 ```
 
